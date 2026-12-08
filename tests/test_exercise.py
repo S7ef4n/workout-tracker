@@ -20,28 +20,30 @@ from workout_tracker.measurement import (
 )
 
 
-def test_to_str():
+def test_to_str() -> None:
     assert to_str(None) == ""
     assert to_str("some string") == "some string"
     assert to_str(23) == "23"
 
 
 class TestExercise:
-    def test_init(self):
+    def test_init(self) -> None:
         exercise = Exercise(
             name="back squat", reps=5, weight=Weight(value=100, unit="kg")
         )
         assert exercise.name == "Back Squat"
 
-    def test_init_raises(self):
-        with pytest.raises(ValueError):
+    def test_init_raises(self) -> None:
+        with pytest.raises(
+            ValueError, match="Reps, duration or distance needs to be set"
+        ):
             _ = Exercise(
                 name="back squat",
                 height=Distance(value=10, unit=DistanceUnit.CM),
                 weight=Weight(value=100, unit="kg"),
             )
 
-    def test_init_recursive(self):
+    def test_init_recursive(self) -> None:
         exercise = Exercise(
             name="Clean & Jerk",
             reps=5,
@@ -53,8 +55,8 @@ class TestExercise:
         )
         assert exercise.name == "3 Clean + 1 Jerk"
 
-    def test_init_recursive_raises(self):
-        with pytest.raises(ValueError):
+    def test_init_recursive_raises(self) -> None:
+        with pytest.raises(ValueError, match="can only be set for the entire complex"):
             _ = Exercise(
                 name=None,
                 reps=3,
@@ -73,7 +75,7 @@ class TestExercise:
                 ],
             )
 
-    def test_from_dict(self):
+    def test_from_dict(self) -> None:
         ex_dict = {"name": "Box Jump", "reps": 20, "height": "24 in"}
         exercise = Exercise.from_dict(exercise_dict=ex_dict)
         assert exercise.name == "Box Jump"
@@ -85,24 +87,24 @@ class TestExercise:
         assert exercise.name == "Handstand Hold"
         assert exercise.duration == timedelta(seconds=90)
 
+    def test_from_dict_requires_name_without_sub_exercises(self) -> None:
+        with pytest.raises(TypeError, match="name must be a string"):
+            Exercise.from_dict({"name": None, "reps": 1})
+
     @pytest.mark.parametrize(
         "exercise",
         [
-            Exercise(
-                name="Box Jump", reps=5, height=Distance(24, DistanceUnit.INCH)
-            ),
+            Exercise(name="Box Jump", reps=5, height=Distance(24, DistanceUnit.INCH)),
             Exercise(name="Clean", reps=5, weight=Weight(100, WeightUnit.KG)),
-            Exercise(
-                name="Row", reps=5, distance=Distance(500, DistanceUnit.M)
-            ),
+            Exercise(name="Row", reps=5, distance=Distance(500, DistanceUnit.M)),
             Exercise(name="Handstand Hold", duration=timedelta(seconds=30)),
         ],
     )
-    def test_to_dict(self, exercise):
+    def test_to_dict(self, exercise: Exercise) -> None:
         out_dict = exercise.to_dict()
         assert None not in out_dict.values()
 
-    def test_to_dict_multiple(self):
+    def test_to_dict_multiple(self) -> None:
         exercise = Exercise(
             name=None,
             reps=5,
@@ -128,7 +130,7 @@ class TestExercise:
         assert jerk_dict in out_dict["sub_exercises"]
         assert len(out_dict["sub_exercises"]) == 2
 
-    def test_to_and_from_dict_multiple(self):
+    def test_to_and_from_dict_multiple(self) -> None:
         exercise = Exercise(
             name=None,
             reps=5,
@@ -166,8 +168,14 @@ class TestExercise:
     )
     @settings(max_examples=50)
     def test_to_and_from_dict(
-        self, string, reps, duration, weight, distance, height
-    ):
+        self,
+        string: str,
+        reps: int,
+        duration: timedelta,
+        weight: Weight,
+        distance: Distance,
+        height: Distance,
+    ) -> None:
         exercise = Exercise(
             name=string,
             reps=reps,
@@ -181,7 +189,7 @@ class TestExercise:
         assert exercise == re_read_exercise
 
     @pytest.mark.parametrize(
-        "exercise, string",
+        ("exercise", "string"),
         [
             (
                 Exercise(
@@ -200,18 +208,14 @@ class TestExercise:
                 "5 Back Squat 100 kg",
             ),
             (
-                Exercise(
-                    name="Run", reps=5, distance=Distance(500, DistanceUnit.M)
-                ),
+                Exercise(name="Run", reps=5, distance=Distance(500, DistanceUnit.M)),
                 "5 500 m Run",
             ),
             (
-                Exercise(
-                    name="Handstand Hold", duration=timedelta(seconds=30)
-                ),
+                Exercise(name="Handstand Hold", duration=timedelta(seconds=30)),
                 "0:00:30 Handstand Hold",
             ),
         ],
     )
-    def test_str(self, exercise, string):
+    def test_str(self, exercise: Exercise, string: str) -> None:
         assert str(exercise) == string

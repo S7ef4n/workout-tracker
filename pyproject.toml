@@ -1,85 +1,85 @@
-[build-system]
-requires = ["poetry_core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
-
-[tool.poetry]
+[project]
 name = "workout_tracker"
 version = "0.0.0"
-description = ""
+description = "Python models for workouts, exercises, and measurements."
 readme = "README.md"
-authors = ["Stefan Lindt <stefan_p.koch@web.de>"]
-# license = ""
-repository = "https://github.com/S7ef4n/workout-tracker"
+requires-python = ">=3.14"
+authors = [{ name = "Stefan Lindt", email = "stefan_p.koch@web.de" }]
+dependencies = ["pytimeparse>=1.1.8,<2"]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-pytimeparse = "^1.1.8"
+[project.urls]
+Repository = "https://github.com/S7ef4n/workout-tracker"
 
-[tool.poetry.group.dev.dependencies]
-mypy = "^1.0.0"
-flake8 = "^6.0.0"
-bandit = {extras = ["toml"], version = "^1.7.4"}
-black = "^23.1.0"
-darglint = "^1.8.1"
-isort = {extras = ["colors"], version = "^5.12.0"}
-mypy-extensions = "^1.0.0"
-pre-commit = "^3.0.4"
-pydocstyle = "^6.3.0"
-pytest = "^7.2.1"
-pyupgrade = "^3.3.1"
-coverage = "^7.1.0"
-pytest-html = "^3.2.0"
-pytest-cov = "^4.0.0"
-pylint = "^2.16.2"
-hypothesis = "^6.70.0"
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14"]
+build-backend = "uv_build"
 
-[tool.black]
-target-version = ["py311"]
-line-length = 79
-color = true
-
-[tool.mypy]
-ignore_missing_imports = true
-strict_optional = false
-pretty = true
-
-[tool.isort]
-multi_line_output = 3
-use_parentheses = true
-include_trailing_comma = true
-line_length = 79
-
-[tool.pylint.master]
-fail-under = 8
-ignore-paths = ".*/tests/.*.py"
-
-[tool.pylint.'MESSAGE CONTROL']
-disable = [
-    "C0114",
-    "R0903"
+[dependency-groups]
+dev = [
+    "hypothesis>=6.140",
+    "pip-audit>=2.10.1",
+    "pre-commit>=4.7",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1",
+    "ruff>=0.17.1",
+    "ty>=0.0.104",
 ]
 
-[tool.pylint.format]
-max-line-length = 79
-good-names = "i, j, k"
+[tool.uv]
+required-version = ">=0.13.1"
 
-[tool.pylint.reports]
-reports = "no"
+[tool.ruff]
+line-length = 88
+force-exclude = true
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "I", "UP", "B", "SIM", "C4", "ANN", "S", "RUF", "PT", "PTH",
+    "T10", "T20", "PGH", "D",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "S101"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "error"
+unsound-return = "error"
 
 [tool.pytest.ini_options]
-addopts = "--junitxml=junit_results.xml --cov-report=xml:coverage.xml --cov-fail-under=80"
-markers= [
-    "unit",
-    "integration",
-    "system"
+minversion = "9.1"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = [
+    "--import-mode=importlib",
+    "--strict-config",
+    "--strict-markers",
+    "--cov=workout_tracker",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80",
+    "--junitxml=junit_results.xml",
+    "-ra",
 ]
-testpaths = [
-    "tests"
+filterwarnings = ["error"]
+markers = [
+    "unit: tests of individual components",
+    "integration: tests that cross a component boundary",
+    "system: end-to-end tests",
 ]
 
 [tool.coverage.run]
-source = ["tests"]
 branch = true
+source = ["workout_tracker"]
 
-[tool.bandit]
-exclude_dirs = ["tests",]
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

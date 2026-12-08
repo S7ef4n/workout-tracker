@@ -1,23 +1,23 @@
+"""Exercise definitions and serialization."""
+
 from __future__ import annotations
 
 import string
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import timedelta
-from typing import Any, Self
+from typing import Any, Self, cast, overload
 
 import pytimeparse
 
 from workout_tracker.measurement import Distance, Weight
 
 
-def to_str(obj: Any) -> str:
-    """
-    Converts object to string by calling the str() method or if None/False
-    return empty string.
+def to_str(obj: object) -> str:
+    """Convert an object to a string, using an empty string for falsey values.
 
     Args:
-        obj (Any): Object to convert.
+        obj (object): Object to convert.
 
     Returns:
         str: Resulting string.
@@ -27,9 +27,7 @@ def to_str(obj: Any) -> str:
 
 @dataclass
 class Exercise:
-    """
-    Dataclass to store exercises
-    """
+    """Dataclass to store exercises."""
 
     name: str
     reps: int | None = None
@@ -39,13 +37,72 @@ class Exercise:
     height: Distance | None = None
     sub_exercises: list[Exercise] | None = None
 
+    @overload
+    def __init__(
+        self,
+        name: str,
+        reps: int | None = None,
+        weight: Weight | None = None,
+        duration: timedelta | None = None,
+        distance: Distance | None = None,
+        height: Distance | None = None,
+        sub_exercises: list[Exercise] | None = None,
+    ) -> None: ...
+
+    @overload
+    def __init__(
+        self,
+        name: None,
+        reps: int | None = None,
+        weight: Weight | None = None,
+        duration: timedelta | None = None,
+        distance: Distance | None = None,
+        height: Distance | None = None,
+        *,
+        sub_exercises: list[Exercise],
+    ) -> None: ...
+
+    @overload
+    def __init__(
+        self,
+        name: None,
+        reps: int | None,
+        weight: Weight | None,
+        duration: timedelta | None,
+        distance: Distance | None,
+        height: Distance | None,
+        sub_exercises: list[Exercise],
+        /,
+    ) -> None: ...
+
+    def __init__(
+        self,
+        name: str | None,
+        reps: int | None = None,
+        weight: Weight | None = None,
+        duration: timedelta | None = None,
+        distance: Distance | None = None,
+        height: Distance | None = None,
+        sub_exercises: list[Exercise] | None = None,
+    ) -> None:
+        """Initialize an exercise, deriving the name for a complex."""
+        self.name = cast("str", name)  # Normalized by __post_init__.
+        self.reps = reps
+        self.weight = weight
+        self.duration = duration
+        self.distance = distance
+        self.height = height
+        self.sub_exercises = sub_exercises
+        self.__post_init__()
+
     def __post_init__(self) -> None:
-        """
-        Checks that one of the arguments reps, duration or distance is set.
+        """Validate the exercise and normalize its name.
 
         Raises:
-            ValueError: Is raised if reps, duration and
-                distance attributes are all None.
+            TypeError: If an exercise without sub-exercises has no name.
+            ValueError: If no reps, duration, or distance are set, or a complex
+                has a sub-exercise with its own weight, distance, height,
+                duration, or sub-exercises.
         """
         if not any([self.reps, self.duration, self.distance]):
             raise ValueError("Reps, duration or distance needs to be set.")
@@ -65,27 +122,32 @@ class Exercise:
                     + "only be set for the entire complex."
                 )
         else:
+            if self.name is None:
+                raise TypeError("name must be a string when sub_exercises is None")
             self.name = string.capwords(self.name.strip())
 
     @classmethod
-    def from_dict(cls, exercise_dict: dict) -> Self:
-        """
-        Initializes an exercise instance from a given dictionary.
+    def from_dict(cls, exercise_dict: dict[str, Any]) -> Self:
+        """Initializes an exercise instance from a given dictionary.
 
         Args:
-            exercise_dict (dict): Dictionary describing the exercise.
+            exercise_dict (dict[str, Any]): Dictionary describing the exercise.
 
         Returns:
             Self: Initialized Exercise instance.
         """
-        default_exercise_dict = defaultdict(lambda: None, exercise_dict)
+        default_exercise_dict: defaultdict[str, Any] = defaultdict(
+            lambda: None, exercise_dict
+        )
         if default_exercise_dict["weight"] is not None:
             default_exercise_dict["weight"] = Weight.from_str(
                 default_exercise_dict["weight"]
             )
         if default_exercise_dict["duration"] is not None:
+            seconds = pytimeparse.parse(default_exercise_dict["duration"])
+            # Keep timedelta's TypeError when pytimeparse returns None.
             default_exercise_dict["duration"] = timedelta(
-                seconds=pytimeparse.parse(default_exercise_dict["duration"])
+                seconds=cast("float", seconds)
             )
         if default_exercise_dict["distance"] is not None:
             default_exercise_dict["distance"] = Distance.from_str(
@@ -95,10 +157,10 @@ class Exercise:
             default_exercise_dict["height"] = Distance.from_str(
                 default_exercise_dict["height"]
             )
+        sub_exercises: list[Exercise] | None = None
         if default_exercise_dict["sub_exercises"] is not None:
-            default_exercise_dict["sub_exercises"] = [
-                cls.from_dict(d)
-                for d in default_exercise_dict["sub_exercises"]
+            sub_exercises = [
+                cls.from_dict(d) for d in default_exercise_dict["sub_exercises"]
             ]
 
         return cls(
@@ -108,21 +170,18 @@ class Exercise:
             duration=default_exercise_dict["duration"],
             distance=default_exercise_dict["distance"],
             height=default_exercise_dict["height"],
-            sub_exercises=default_exercise_dict["sub_exercises"],
+            sub_exercises=sub_exercises,
         )
 
-    def to_dict(self) -> dict:
-        """
-        Parse exercise description to a dictionary.
+    def to_dict(self) -> dict[str, Any]:
+        """Parse exercise description to a dictionary.
 
         Returns:
-            dict: Dictionary containing the exercise description.
+            dict[str, Any]: Dictionary containing the exercise description.
         """
         sub_dicts = None
         if self.sub_exercises is not None:
-            sub_dicts = [
-                sub_exercise.to_dict() for sub_exercise in self.sub_exercises
-            ]
+            sub_dicts = [sub_exercise.to_dict() for sub_exercise in self.sub_exercises]
 
         return_dict = {
             "name": self.name,
@@ -136,13 +195,11 @@ class Exercise:
         return {key: value for key, value in return_dict.items() if value}
 
     def __str__(self) -> str:
-        """
-        Represents exercise as string.
+        """Represents exercise as string.
 
         Returns:
             str: Exercise as string.
         """
-
         return " ".join(
             filter(
                 None,
