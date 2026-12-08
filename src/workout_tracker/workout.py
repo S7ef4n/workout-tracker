@@ -7,7 +7,6 @@ from datetime import timedelta
 from workout_tracker.exercise import Exercise
 
 
-@dataclass(frozen=True)
 class Workout:
     """Base type for workout prescriptions."""
 

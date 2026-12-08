@@ -1,10 +1,10 @@
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError, dataclass
 from datetime import timedelta
 
 import pytest
 
 from workout_tracker.exercise import Exercise
-from workout_tracker.workout import Amrap
+from workout_tracker.workout import Amrap, Workout
 
 
 def test_amrap_copies_exercises_and_is_immutable() -> None:
@@ -20,6 +20,16 @@ def test_amrap_copies_exercises_and_is_immutable() -> None:
     repeats_field = "repeats"
     with pytest.raises(FrozenInstanceError):
         setattr(amrap, repeats_field, 3)
+
+
+def test_workout_can_have_mutable_dataclass_subclasses() -> None:
+    @dataclass
+    class Emom(Workout):
+        intervals: int
+
+    emom = Emom(intervals=5)
+    emom.intervals = 6
+    assert emom.intervals == 6
 
 
 @pytest.mark.parametrize(

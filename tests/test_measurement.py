@@ -1,5 +1,5 @@
 from copy import deepcopy
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError, replace
 
 import pytest
 
@@ -40,6 +40,8 @@ def weight_2_pood() -> Weight:
         (".5 kg", 0.5, "kg"),
         ("+1e-07 kg", 1e-7, "kg"),
         ("kg-2.5E+2", -250, "kg"),
+        ("\u0662\u0665 kg", 25, "kg"),
+        ("kg-.\u0665e+\u0662", -50, "kg"),
     ],
 )
 def test_get_value_and_unit(text: str, exp_value: float, exp_str: str) -> None:
@@ -65,6 +67,28 @@ def test_get_value_and_unit_rejects_overflow() -> None:
         get_value_and_unit("1e999 kg")
 
 
+@pytest.mark.parametrize(
+    ("measurement", "expected_si"),
+    [(Distance(3, "ft"), 0.9144), (Weight(3, "lb"), 1.36077711)],
+)
+def test_si_conversion_preserves_equality(
+    measurement: Distance | Weight, expected_si: float
+) -> None:
+    assert measurement.si_value == expected_si
+    assert measurement.unit.to_si(measurement.value) == expected_si
+    converted = type(measurement)(measurement.si_value, measurement.si_unit)
+    assert converted == measurement
+    assert hash(converted) == hash(measurement)
+
+
+@pytest.mark.parametrize("measurement", [Distance(3, "ft"), Weight(3, "lb")])
+def test_replace_measurement_value(measurement: Distance | Weight) -> None:
+    updated = replace(measurement, value=4)
+    assert updated == type(measurement)(4, measurement.unit.name)
+    assert updated.unit == measurement.unit
+    assert measurement.value == 3
+
+
 class TestUnit:
     def test_init(self) -> None:
         unit = Unit(name="kg", in_si=1)
@@ -88,6 +112,14 @@ class TestDistance:
     def test_init_raises(self) -> None:
         with pytest.raises(UnknownUnitError):
             _ = Distance(1.3, unit="wrong")
+
+    def test_rejects_value_that_overflows_in_si(self) -> None:
+        with pytest.raises(ValueError, match="must be finite in SI units"):
+            Distance(1e308, "km")
+
+    def test_rejects_unit_with_incorrect_factor(self) -> None:
+        with pytest.raises(ValueError, match="does not match registered unit"):
+            Distance(1, Unit("ft", 1))
 
     def test_from_str(self) -> None:
         dist = Distance.from_str("2 mile")

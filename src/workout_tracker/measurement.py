@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import re
 from abc import ABC, abstractmethod
-from collections.abc import Mapping
-from dataclasses import dataclass
+from collections.abc import Container, Mapping
+from dataclasses import dataclass, field
 from enum import StrEnum
 from fractions import Fraction
 from math import isfinite
 from typing import ClassVar, Self, TypedDict
 
-_NUMBER = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+_NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
 _UNIT = r"[^\W\d_]+"
 _MEASUREMENT = re.compile(
     rf"\s*(?:(?P<value_first>{_NUMBER})\s*(?P<unit_last>{_UNIT})"
@@ -118,7 +118,11 @@ class Unit:
         Returns:
             float: Value in SI units.
         """
-        return value * self.in_si
+        # Multiply the decimal values exactly, then round once to a float.
+        try:
+            return float(Fraction(str(value)) * Fraction(str(self.in_si)))
+        except OverflowError, ValueError:
+            return value * self.in_si
 
 
 @dataclass(frozen=True, eq=False, init=False)
@@ -127,19 +131,37 @@ class Measurement(ABC):
 
     value: float
     unit: Unit
+    _si_value: float = field(init=False, repr=False)
     si_unit: ClassVar[DistanceUnit | WeightUnit]
 
     @abstractmethod
-    def __init__(self, value: float, unit: str) -> None:
-        """Store the measurement and its unit conversion."""
+    def __init__(
+        self,
+        value: float,
+        unit: str | Unit,
+        *,
+        allowed_units: Container[str] = UNIT_CONVERSIONS,
+    ) -> None:
+        """Store a measurement with its registered unit and normalized SI value."""
+        name = unit.name if isinstance(unit, Unit) else unit
+        if name not in allowed_units:
+            raise UnknownUnitError(f"The input unit of {name} is unknown.")
+        registered_unit = Unit(name=str(name), in_si=UNIT_CONVERSIONS[name])
+        if isinstance(unit, Unit) and unit != registered_unit:
+            raise ValueError(
+                f"Conversion factor does not match registered unit {name}."
+            )
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise TypeError("Measurement value must be a number.")
         if not isfinite(value):
             raise ValueError("Measurement value must be finite.")
+        si_value = registered_unit.to_si(value)
+        if not isfinite(si_value):
+            raise ValueError("Measurement value must be finite in SI units.")
+
         object.__setattr__(self, "value", value)
-        object.__setattr__(
-            self, "unit", Unit(name=str(unit), in_si=UNIT_CONVERSIONS[unit])
-        )
+        object.__setattr__(self, "unit", registered_unit)
+        object.__setattr__(self, "_si_value", si_value)
 
     def __str__(self) -> str:
         """Represents measurement as string in given unit.
@@ -161,20 +183,11 @@ class Measurement(ABC):
         if not isinstance(other, self.__class__):
             return NotImplemented
 
-        return (
-            self.si_unit == other.si_unit
-            and self._exact_si_value == other._exact_si_value
-        )
+        return self.si_unit == other.si_unit and self.si_value == other.si_value
 
     def __hash__(self) -> int:
         """Hash equivalent measurements consistently with equality."""
-        return hash((self.si_unit, self._exact_si_value))
-
-    @property
-    def _exact_si_value(self) -> Fraction:
-        # Convert the decimal spellings before multiplying so equality is exact
-        # and independent of binary float rounding during unit conversion.
-        return Fraction(str(self.value)) * Fraction(str(self.unit.in_si))
+        return hash((self.si_unit, self.si_value))
 
     @property
     def si_value(self) -> float:
@@ -183,7 +196,7 @@ class Measurement(ABC):
         Returns:
             float: Measurement value in SI units.
         """
-        return self.unit.to_si(self.value)
+        return self._si_value
 
     @classmethod
     def from_str(cls, string: str) -> Self:
@@ -221,19 +234,17 @@ class Distance(Measurement):
 
     si_unit = DistanceUnit.M
 
-    def __init__(self, value: float, unit: str) -> None:
+    def __init__(self, value: float, unit: str | Unit) -> None:
         """Class to handle distance measurement together with its unit.
 
         Args:
             value (float): Value of the distance measurement.
-            unit (str): Unit of the distance.
+            unit (str | Unit): Unit symbol or registered distance unit.
 
         Raises:
             UnknownUnitError: If given distance unit is unknown.
         """
-        if unit not in DistanceUnit:
-            raise UnknownUnitError(f"The input unit of {unit} is unknown.")
-        super().__init__(value=value, unit=unit)
+        super().__init__(value=value, unit=unit, allowed_units=DistanceUnit)
 
 
 @dataclass(frozen=True, eq=False, init=False)
@@ -242,16 +253,14 @@ class Weight(Measurement):
 
     si_unit = WeightUnit.KG
 
-    def __init__(self, value: float, unit: str) -> None:
+    def __init__(self, value: float, unit: str | Unit) -> None:
         """Class to handle weight measurement together with its unit.
 
         Args:
             value (float): Value of the weight measurement.
-            unit (str): Unit of the weight.
+            unit (str | Unit): Unit symbol or registered weight unit.
 
         Raises:
             UnknownUnitError: Is raised if weight unit is not known.
         """
-        if unit not in WeightUnit:
-            raise UnknownUnitError(f"The input unit of {unit} is unknown.")
-        super().__init__(value=value, unit=unit)
+        super().__init__(value=value, unit=unit, allowed_units=WeightUnit)
