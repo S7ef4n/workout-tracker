@@ -3,14 +3,57 @@
 from __future__ import annotations
 
 import string
-from collections import defaultdict
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import timedelta
-from typing import Any, Self, cast, overload
+from typing import Required, Self, TypedDict, overload
 
 import pytimeparse
 
-from workout_tracker.measurement import Distance, Weight
+from workout_tracker.measurement import Distance, Measurement, MeasurementData, Weight
+
+
+class ExerciseData(TypedDict, total=False):
+    """Stored exercise data with numeric durations and structured measurements."""
+
+    name: Required[str]
+    reps: int
+    weight: MeasurementData
+    duration_us: int
+    distance: MeasurementData
+    height: MeasurementData
+    sub_exercises: list[ExerciseData]
+
+
+def _read_measurement[M: Measurement](
+    value: object, measurement_type: type[M]
+) -> M | None:
+    if value is None:
+        return None
+    if isinstance(value, str):
+        return measurement_type.from_str(value)
+    if isinstance(value, Mapping):
+        return measurement_type.from_dict(value)
+    raise TypeError("Expected a measurement object or a measurement string.")
+
+
+def _read_duration(data: Mapping[str, object]) -> timedelta | None:
+    microseconds = data.get("duration_us")
+    text = data.get("duration")
+    if microseconds is not None:
+        if text is not None:
+            raise ValueError("Provide either duration_us or duration.")
+        if not isinstance(microseconds, int) or isinstance(microseconds, bool):
+            raise TypeError("duration_us must be an integer.")
+        return timedelta(microseconds=microseconds)
+    if text is None:
+        return None
+    if not isinstance(text, str):
+        raise TypeError("duration must be a string.")
+    seconds = pytimeparse.parse(text)
+    if seconds is None:
+        raise ValueError(f"Invalid duration: {text!r}.")
+    return timedelta(seconds=seconds)
 
 
 def to_str(obj: object) -> str:
@@ -25,9 +68,9 @@ def to_str(obj: object) -> str:
     return str(obj or "")
 
 
-@dataclass
+@dataclass(frozen=True)
 class Exercise:
-    """Dataclass to store exercises."""
+    """An exercise prescription or a complex of exercise prescriptions."""
 
     name: str
     reps: int | None = None
@@ -35,7 +78,7 @@ class Exercise:
     duration: timedelta | None = None
     distance: Distance | None = None
     height: Distance | None = None
-    sub_exercises: list[Exercise] | None = None
+    sub_exercises: tuple[Exercise, ...] | None = None
 
     @overload
     def __init__(
@@ -46,7 +89,7 @@ class Exercise:
         duration: timedelta | None = None,
         distance: Distance | None = None,
         height: Distance | None = None,
-        sub_exercises: list[Exercise] | None = None,
+        sub_exercises: Sequence[Exercise] | None = None,
     ) -> None: ...
 
     @overload
@@ -59,7 +102,7 @@ class Exercise:
         distance: Distance | None = None,
         height: Distance | None = None,
         *,
-        sub_exercises: list[Exercise],
+        sub_exercises: Sequence[Exercise],
     ) -> None: ...
 
     @overload
@@ -71,7 +114,7 @@ class Exercise:
         duration: timedelta | None,
         distance: Distance | None,
         height: Distance | None,
-        sub_exercises: list[Exercise],
+        sub_exercises: Sequence[Exercise],
         /,
     ) -> None: ...
 
@@ -83,116 +126,137 @@ class Exercise:
         duration: timedelta | None = None,
         distance: Distance | None = None,
         height: Distance | None = None,
-        sub_exercises: list[Exercise] | None = None,
+        sub_exercises: Sequence[Exercise] | None = None,
     ) -> None:
         """Initialize an exercise, deriving the name for a complex."""
-        self.name = cast("str", name)  # Normalized by __post_init__.
-        self.reps = reps
-        self.weight = weight
-        self.duration = duration
-        self.distance = distance
-        self.height = height
-        self.sub_exercises = sub_exercises
+        children = None if sub_exercises is None else tuple(sub_exercises)
+        if children is not None:
+            if not children:
+                raise ValueError("A complex needs at least one sub-exercise.")
+            if any(
+                field is not None
+                for child in children
+                for field in (
+                    child.weight,
+                    child.distance,
+                    child.height,
+                    child.duration,
+                    child.sub_exercises,
+                )
+            ):
+                raise ValueError(
+                    "Weight, distance, height and duration can only be set for the "
+                    "entire complex, and complexes cannot be nested."
+                )
+            name = " + ".join(str(child) for child in children)
+        elif not isinstance(name, str):
+            raise TypeError("name must be a string when sub_exercises is None")
+        else:
+            name = string.capwords(name.strip())
+
+        object.__setattr__(self, "name", name)
+        object.__setattr__(self, "reps", reps)
+        object.__setattr__(self, "weight", weight)
+        object.__setattr__(self, "duration", duration)
+        object.__setattr__(self, "distance", distance)
+        object.__setattr__(self, "height", height)
+        object.__setattr__(self, "sub_exercises", children)
         self.__post_init__()
 
     def __post_init__(self) -> None:
-        """Validate the exercise and normalize its name.
-
-        Raises:
-            TypeError: If an exercise without sub-exercises has no name.
-            ValueError: If no reps, duration, or distance are set, or a complex
-                has a sub-exercise with its own weight, distance, height,
-                duration, or sub-exercises.
-        """
-        if not any([self.reps, self.duration, self.distance]):
-            raise ValueError("Reps, duration or distance needs to be set.")
-
-        if self.sub_exercises is not None:
-            self.name = " + ".join([str(ex) for ex in self.sub_exercises])
-            cond = (
-                any(ex.weight for ex in self.sub_exercises)
-                | any(ex.distance for ex in self.sub_exercises)
-                | any(ex.height for ex in self.sub_exercises)
-                | any(ex.duration for ex in self.sub_exercises)
-                | any(ex.sub_exercises for ex in self.sub_exercises)
+        """Validate the prescription's counts, duration, and dimensions."""
+        if self.reps is not None and (
+            not isinstance(self.reps, int) or isinstance(self.reps, bool)
+        ):
+            raise TypeError("reps must be an integer.")
+        for field, value, expected in (
+            ("weight", self.weight, Weight),
+            ("duration", self.duration, timedelta),
+            ("distance", self.distance, Distance),
+            ("height", self.height, Distance),
+        ):
+            if value is not None and not isinstance(value, expected):
+                raise TypeError(f"{field} must be a {expected.__name__}.")
+        reps = 0 if self.reps is None else self.reps
+        duration = timedelta() if self.duration is None else self.duration
+        distance = 0 if self.distance is None else self.distance.value
+        if reps < 0 or duration < timedelta() or distance < 0:
+            raise ValueError("Reps, duration and distance must be nonnegative.")
+        if self.height is not None and self.height.value < 0:
+            raise ValueError("Height must be nonnegative.")
+        if not (reps or duration or distance):
+            raise ValueError(
+                "Reps, duration or distance needs to be set to a positive value."
             )
-            if cond:
-                raise ValueError(
-                    "Weight, distance, height and duration can "
-                    + "only be set for the entire complex."
-                )
-        else:
-            if self.name is None:
-                raise TypeError("name must be a string when sub_exercises is None")
-            self.name = string.capwords(self.name.strip())
 
     @classmethod
-    def from_dict(cls, exercise_dict: dict[str, Any]) -> Self:
-        """Initializes an exercise instance from a given dictionary.
-
-        Args:
-            exercise_dict (dict[str, Any]): Dictionary describing the exercise.
-
-        Returns:
-            Self: Initialized Exercise instance.
-        """
-        default_exercise_dict: defaultdict[str, Any] = defaultdict(
-            lambda: None, exercise_dict
-        )
-        if default_exercise_dict["weight"] is not None:
-            default_exercise_dict["weight"] = Weight.from_str(
-                default_exercise_dict["weight"]
-            )
-        if default_exercise_dict["duration"] is not None:
-            seconds = pytimeparse.parse(default_exercise_dict["duration"])
-            # Keep timedelta's TypeError when pytimeparse returns None.
-            default_exercise_dict["duration"] = timedelta(
-                seconds=cast("float", seconds)
-            )
-        if default_exercise_dict["distance"] is not None:
-            default_exercise_dict["distance"] = Distance.from_str(
-                default_exercise_dict["distance"]
-            )
-        if default_exercise_dict["height"] is not None:
-            default_exercise_dict["height"] = Distance.from_str(
-                default_exercise_dict["height"]
-            )
-        sub_exercises: list[Exercise] | None = None
-        if default_exercise_dict["sub_exercises"] is not None:
-            sub_exercises = [
-                cls.from_dict(d) for d in default_exercise_dict["sub_exercises"]
-            ]
-
+    def complex(
+        cls,
+        sub_exercises: Sequence[Exercise],
+        *,
+        reps: int | None = None,
+        weight: Weight | None = None,
+        duration: timedelta | None = None,
+        distance: Distance | None = None,
+        height: Distance | None = None,
+    ) -> Self:
+        """Build a complex with a name derived from its component exercises."""
         return cls(
-            name=exercise_dict["name"],
-            reps=default_exercise_dict["reps"],
-            weight=default_exercise_dict["weight"],
-            duration=default_exercise_dict["duration"],
-            distance=default_exercise_dict["distance"],
-            height=default_exercise_dict["height"],
+            name=None,
+            reps=reps,
+            weight=weight,
+            duration=duration,
+            distance=distance,
+            height=height,
             sub_exercises=sub_exercises,
         )
 
-    def to_dict(self) -> dict[str, Any]:
-        """Parse exercise description to a dictionary.
+    @classmethod
+    def from_dict(cls, exercise_dict: Mapping[str, object]) -> Self:
+        """Read stored exercise data, including legacy text fields."""
+        if not isinstance(exercise_dict, Mapping):
+            raise TypeError("Expected an exercise object.")
+        reps = exercise_dict.get("reps")
+        if reps is not None and (not isinstance(reps, int) or isinstance(reps, bool)):
+            raise TypeError("reps must be an integer.")
+        raw_children = exercise_dict.get("sub_exercises")
+        children: list[Exercise] | None = None
+        if raw_children is not None:
+            if not isinstance(raw_children, Sequence) or isinstance(
+                raw_children, (str, bytes)
+            ):
+                raise TypeError("sub_exercises must be a sequence of exercise objects.")
+            children = [cls.from_dict(child) for child in raw_children]
+        # A complex always gets its name from its children, even in legacy data.
+        name = exercise_dict.get("name") if children is None else ""
+        if not isinstance(name, str):
+            raise TypeError("name must be a string when sub_exercises is None")
+        return cls(
+            name=name,
+            reps=reps,
+            weight=_read_measurement(exercise_dict.get("weight"), Weight),
+            duration=_read_duration(exercise_dict),
+            distance=_read_measurement(exercise_dict.get("distance"), Distance),
+            height=_read_measurement(exercise_dict.get("height"), Distance),
+            sub_exercises=children,
+        )
 
-        Returns:
-            dict[str, Any]: Dictionary containing the exercise description.
-        """
-        sub_dicts = None
+    def to_dict(self) -> ExerciseData:
+        """Return JSON-compatible data, preserving all explicitly set fields."""
+        data: ExerciseData = {"name": self.name}
+        if self.reps is not None:
+            data["reps"] = self.reps
+        if self.weight is not None:
+            data["weight"] = self.weight.to_dict()
+        if self.duration is not None:
+            data["duration_us"] = self.duration // timedelta(microseconds=1)
+        if self.distance is not None:
+            data["distance"] = self.distance.to_dict()
+        if self.height is not None:
+            data["height"] = self.height.to_dict()
         if self.sub_exercises is not None:
-            sub_dicts = [sub_exercise.to_dict() for sub_exercise in self.sub_exercises]
-
-        return_dict = {
-            "name": self.name,
-            "reps": self.reps,
-            "weight": to_str(self.weight),
-            "duration": to_str(self.duration),
-            "distance": to_str(self.distance),
-            "height": to_str(self.height),
-            "sub_exercises": sub_dicts,
-        }
-        return {key: value for key, value in return_dict.items() if value}
+            data["sub_exercises"] = [child.to_dict() for child in self.sub_exercises]
+        return data
 
     def __str__(self) -> str:
         """Represents exercise as string.

@@ -4,38 +4,46 @@ from __future__ import annotations
 
 import re
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Self, cast
+from enum import StrEnum
+from fractions import Fraction
+from math import isfinite
+from typing import ClassVar, Self, TypedDict
 
-from workout_tracker.better_enum import BetterStrEnum
+_NUMBER = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+_UNIT = r"[^\W\d_]+"
+_MEASUREMENT = re.compile(
+    rf"\s*(?:(?P<value_first>{_NUMBER})\s*(?P<unit_last>{_UNIT})"
+    rf"|(?P<unit_first>{_UNIT})\s*(?P<value_last>{_NUMBER}))\s*"
+)
 
 
 def get_value_and_unit(string: str) -> tuple[float, str]:
-    """Extracts the value and unit from a string.
-
-    Expects only one number and one word in the given input string.
+    """Parse a finite number and a unit in either order.
 
     Args:
         string (str): String from which to extract value and unit.
 
     Raises:
-        ValueError: If more than one number in string.
-        ValueError: If more than one word in string.
-        UnknownUnitError: If unit is unknown.
+        ValueError: If the input is malformed or the number is not finite.
+        UnknownUnitError: If the unit is unknown.
 
     Returns:
         tuple[float, str]: Value and unit.
     """
-    if len(values := re.findall(r"\d+\.?\d*", string)) != 1:
-        raise ValueError("Input text needs to contain exactly one number!")
-    if len(units := re.findall(r"[^\d\W]+", string)) != 1:
-        raise ValueError("Input text needs to contain exactly one unit!")
+    match = _MEASUREMENT.fullmatch(string)
+    if match is None:
+        raise ValueError("Input text needs to contain exactly one number and one unit.")
 
-    unit = cast("str", units[0])
-    if (unit not in DistanceUnit) and (unit not in WeightUnit):
+    unit = match.expand(r"\g<unit_last>\g<unit_first>")
+    if unit not in DistanceUnit and unit not in WeightUnit:
         raise UnknownUnitError(f"The input unit of {unit} is unknown.")
 
-    return float(values[0]), unit
+    value = float(match.expand(r"\g<value_first>\g<value_last>"))
+    if not isfinite(value):
+        raise ValueError("Measurement value must be finite.")
+    return value, unit
 
 
 class UnknownUnitError(Exception):
@@ -56,7 +64,7 @@ UNIT_CONVERSIONS = {
 }
 
 
-class DistanceUnit(BetterStrEnum):
+class DistanceUnit(StrEnum):
     """Class to store all valid distance units."""
 
     KM = "km"
@@ -68,7 +76,7 @@ class DistanceUnit(BetterStrEnum):
     INCH = "in"
 
 
-class WeightUnit(BetterStrEnum):
+class WeightUnit(StrEnum):
     """Class to store all valid weight units."""
 
     KG = "kg"
@@ -76,7 +84,14 @@ class WeightUnit(BetterStrEnum):
     POOD = "pood"
 
 
-@dataclass
+class MeasurementData(TypedDict):
+    """Stored measurement value and unit symbol."""
+
+    value: float
+    unit: str
+
+
+@dataclass(frozen=True)
 class Unit:
     """Handles a measurement unit."""
 
@@ -84,37 +99,47 @@ class Unit:
     in_si: float
 
     def from_si(self, value: float) -> float:
-        """Translates value to SI units.
-
-        Args:
-            value (float): Value in given unit.
-
-        Returns:
-            float: Value in SI units.
-        """
-        return value / self.in_si
-
-    def to_si(self, value: float) -> float:
-        """Translates value from SI units.
+        """Convert from SI units to this unit.
 
         Args:
             value (float): Value in SI units.
 
         Returns:
-            float: Value in given unit.
+            float: Value in this unit.
+        """
+        return value / self.in_si
+
+    def to_si(self, value: float) -> float:
+        """Convert from this unit to SI units.
+
+        Args:
+            value (float): Value in this unit.
+
+        Returns:
+            float: Value in SI units.
         """
         return value * self.in_si
 
 
+@dataclass(frozen=True, eq=False, init=False)
 class Measurement(ABC):
-    """Class to handle distance measurement together with its unit."""
+    """A finite measurement with a value and unit."""
+
+    value: float
+    unit: Unit
+    si_unit: ClassVar[DistanceUnit | WeightUnit]
 
     @abstractmethod
     def __init__(self, value: float, unit: str) -> None:
         """Store the measurement and its unit conversion."""
-        self.value = value
-        self.si_unit = "Undefined"
-        self.unit = Unit(name=str(unit), in_si=UNIT_CONVERSIONS[unit])
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise TypeError("Measurement value must be a number.")
+        if not isfinite(value):
+            raise ValueError("Measurement value must be finite.")
+        object.__setattr__(self, "value", value)
+        object.__setattr__(
+            self, "unit", Unit(name=str(unit), in_si=UNIT_CONVERSIONS[unit])
+        )
 
     def __str__(self) -> str:
         """Represents measurement as string in given unit.
@@ -136,13 +161,24 @@ class Measurement(ABC):
         if not isinstance(other, self.__class__):
             return NotImplemented
 
-        same_value = self.si_value == other.si_value
-        same_si = self.si_unit == other.si_unit
-        return same_si and same_value
+        return (
+            self.si_unit == other.si_unit
+            and self._exact_si_value == other._exact_si_value
+        )
+
+    def __hash__(self) -> int:
+        """Hash equivalent measurements consistently with equality."""
+        return hash((self.si_unit, self._exact_si_value))
+
+    @property
+    def _exact_si_value(self) -> Fraction:
+        # Convert the decimal spellings before multiplying so equality is exact
+        # and independent of binary float rounding during unit conversion.
+        return Fraction(str(self.value)) * Fraction(str(self.unit.in_si))
 
     @property
     def si_value(self) -> float:
-        """Get value of measurement in SI units.
+        """Return the floating-point conversion to SI units.
 
         Returns:
             float: Measurement value in SI units.
@@ -163,9 +199,27 @@ class Measurement(ABC):
         value, unit_str = get_value_and_unit(string=string)
         return cls(value=value, unit=unit_str)
 
+    @classmethod
+    def from_dict(cls, data: Mapping[str, object]) -> Self:
+        """Read a stored measurement and validate its value and unit."""
+        value = data.get("value")
+        unit = data.get("unit")
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise TypeError("Measurement value must be a number.")
+        if not isinstance(unit, str):
+            raise TypeError("Measurement unit must be a string.")
+        return cls(value=value, unit=unit)
 
+    def to_dict(self) -> MeasurementData:
+        """Return the numeric value and its unit for storage."""
+        return {"value": self.value, "unit": self.unit.name}
+
+
+@dataclass(frozen=True, eq=False, init=False)
 class Distance(Measurement):
     """Class to handle distance measurement together with its unit."""
+
+    si_unit = DistanceUnit.M
 
     def __init__(self, value: float, unit: str) -> None:
         """Class to handle distance measurement together with its unit.
@@ -180,11 +234,13 @@ class Distance(Measurement):
         if unit not in DistanceUnit:
             raise UnknownUnitError(f"The input unit of {unit} is unknown.")
         super().__init__(value=value, unit=unit)
-        self.si_unit = DistanceUnit.M
 
 
+@dataclass(frozen=True, eq=False, init=False)
 class Weight(Measurement):
     """Class to handle weight measurement together with its unit."""
+
+    si_unit = WeightUnit.KG
 
     def __init__(self, value: float, unit: str) -> None:
         """Class to handle weight measurement together with its unit.
@@ -199,4 +255,3 @@ class Weight(Measurement):
         if unit not in WeightUnit:
             raise UnknownUnitError(f"The input unit of {unit} is unknown.")
         super().__init__(value=value, unit=unit)
-        self.si_unit = WeightUnit.KG
