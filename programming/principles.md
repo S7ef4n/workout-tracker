@@ -5,6 +5,14 @@ Assess progress with repeatable strength, endurance, and mixed-modal benchmarks.
 
 ## Weekly structure
 
+Keep every session under 60 minutes and at least one per week under 45, including warm-up, setup, transitions, and rest.
+The strength day and longer endurance session can run closer to the cap.
+Aim to finish the other sessions comfortably below it.
+
+Where possible, separate demanding lower-body sessions with easy aerobic work, low-fatigue skill practice, or rest.
+
+### Five days per week
+
 Train three days, rest one day, train two days, then rest one day.
 Use this default order for a Monday start.
 
@@ -24,15 +32,24 @@ The CrossFit session follows easy aerobic work and precedes a rest day, giving a
 Saturday's intervals still follow heavy conditioning.
 Choose their modality, effort, and volume with Friday's lower-body work in mind, and reduce the dose if fatigue prevents repeatable target output.
 Adjust the order when the week's priorities change, keeping the three-day and two-day training blocks.
-Where possible, separate demanding lower-body sessions with easy aerobic work, low-fatigue skill practice, or rest.
 
-Keep every session under 60 minutes and at least one per week under 45, including warm-up, setup, transitions, and rest.
-The strength day and longer endurance session can run closer to the cap.
-Aim to finish the other sessions comfortably below it.
+### Three days per week
 
-## Weekly lifting targets
+Plan two-week blocks of six workouts, spacing the three sessions each week where possible.
+Each block uses all five session types, with a second CrossFit and skill session.
 
-In a standard week, schedule a heavy snatch on one heavy day and a heavy clean & jerk on the other.
+| Week | Session 1 | Session 2 | Session 3 |
+| --- | --- | --- | --- |
+| 1 | Dedicated strength | CrossFit and skill practice, usually skill-led | Endurance intervals |
+| 2 | Heavy day at a high heart rate | Aerobic base training | CrossFit and skill practice, usually harder mixed-modal work |
+
+Adjust the two CrossFit sessions to the block's workload while keeping gymnastics practice weekly.
+A CrossFit session can also give a priority lift or endurance modality extra practice between dedicated sessions.
+
+## Lifting targets
+
+Apply these targets each week in the five-day program and across each two-week block in the three-day program.
+Schedule a heavy snatch on one heavy day and a heavy clean & jerk on the other.
 Rotate each lift between the dedicated strength day and the heavy day at a high heart rate across the cycle.
 
 Let the workout's intent guide occasional substitutions on either heavy day.
@@ -41,10 +58,11 @@ A full snatch can give way to a snatch balance.
 Match the replacement's load, reps, and format to the intended strength or heavy-conditioning stimulus.
 Keep snatch and clean & jerk as the main lifts practiced and progressed across the cycle; substitutions should support that work.
 
-Use a power snatch and full clean in some weeks, and a full snatch and power clean in others.
+Use a power snatch and full clean & jerk, or a full snatch and power clean & jerk.
+Use both pairings across the cycle.
 Pair the power lift with a heavy squat in the same session.
 
-Target two moderately heavy squat-pattern exposures in a standard week.
+Target two moderately heavy squat-pattern exposures.
 The paired squat and full lift can cover both.
 Squat variations and loaded lunges can also count.
 Each substitution must preserve any planned squat exposure in the same session.
@@ -119,7 +137,7 @@ Repeat or reduce the dose as needed.
 
 ### Pairing strength and endurance
 
-Use the week's strength emphasis to guide endurance work.
+Use the strength emphasis of the week or two-week block to guide endurance work.
 
 | Strength emphasis | Endurance emphasis |
 | --- | --- |
@@ -132,5 +150,5 @@ The pairing can also change weekly or every two weeks, especially for less advan
 ### Lighter weeks
 
 Plan lighter weeks ahead or add one when training quality or recovery drops.
-Keep all five session types and the weekly lifting priorities, with the same allowance for occasional substitutions.
+Keep the scheduled session types and lifting exposures, with the same allowance for occasional substitutions.
 Reduce load, volume, or conditioning effort to lower training stress.
