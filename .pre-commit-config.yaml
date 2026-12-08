@@ -28,25 +28,29 @@ repos:
     hooks:
       - id: uv-lock
         name: Check dependency lockfile
-        entry: uv lock --check
+        entry: &uv_entry sh -c 'exec "${UV:-uv}" "$@"' uv
+        args: [lock, --check]
         language: system
         files: ^(pyproject\.toml|uv\.lock)$
         pass_filenames: false
       - id: ruff-check
         name: Ruff lint
-        entry: uv run --locked ruff check
+        entry: *uv_entry
+        args: [run, --locked, ruff, check]
         language: system
         types_or: [python, pyi]
         require_serial: true
       - id: ruff-format
         name: Ruff format check
-        entry: uv run --locked ruff format --check
+        entry: *uv_entry
+        args: [run, --locked, ruff, format, --check]
         language: system
         types_or: [python, pyi]
         require_serial: true
       - id: ty
         name: Type check with ty
-        entry: uv run --locked ty check --error-on-warning
+        entry: *uv_entry
+        args: [run, --locked, ty, check, --error-on-warning]
         language: system
         files: ^(src|tests)/.*\.pyi?$
         pass_filenames: false

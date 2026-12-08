@@ -87,6 +87,10 @@ class TestExercise:
         assert exercise.name == "Handstand Hold"
         assert exercise.duration == timedelta(seconds=90)
 
+    def test_from_dict_requires_name_without_sub_exercises(self) -> None:
+        with pytest.raises(TypeError, match="name must be a string"):
+            Exercise.from_dict({"name": None, "reps": 1})
+
     @pytest.mark.parametrize(
         "exercise",
         [

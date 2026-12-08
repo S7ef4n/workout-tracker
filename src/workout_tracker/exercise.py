@@ -6,7 +6,7 @@ import string
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import timedelta
-from typing import Any, Self, cast
+from typing import Any, Self, cast, overload
 
 import pytimeparse
 
@@ -29,7 +29,7 @@ def to_str(obj: object) -> str:
 class Exercise:
     """Dataclass to store exercises."""
 
-    name: str | None
+    name: str
     reps: int | None = None
     weight: Weight | None = None
     duration: timedelta | None = None
@@ -37,12 +37,72 @@ class Exercise:
     height: Distance | None = None
     sub_exercises: list[Exercise] | None = None
 
+    @overload
+    def __init__(
+        self,
+        name: str,
+        reps: int | None = None,
+        weight: Weight | None = None,
+        duration: timedelta | None = None,
+        distance: Distance | None = None,
+        height: Distance | None = None,
+        sub_exercises: list[Exercise] | None = None,
+    ) -> None: ...
+
+    @overload
+    def __init__(
+        self,
+        name: None,
+        reps: int | None = None,
+        weight: Weight | None = None,
+        duration: timedelta | None = None,
+        distance: Distance | None = None,
+        height: Distance | None = None,
+        *,
+        sub_exercises: list[Exercise],
+    ) -> None: ...
+
+    @overload
+    def __init__(
+        self,
+        name: None,
+        reps: int | None,
+        weight: Weight | None,
+        duration: timedelta | None,
+        distance: Distance | None,
+        height: Distance | None,
+        sub_exercises: list[Exercise],
+        /,
+    ) -> None: ...
+
+    def __init__(
+        self,
+        name: str | None,
+        reps: int | None = None,
+        weight: Weight | None = None,
+        duration: timedelta | None = None,
+        distance: Distance | None = None,
+        height: Distance | None = None,
+        sub_exercises: list[Exercise] | None = None,
+    ) -> None:
+        """Initialize an exercise, deriving the name for a complex."""
+        self.name = cast("str", name)  # Normalized by __post_init__.
+        self.reps = reps
+        self.weight = weight
+        self.duration = duration
+        self.distance = distance
+        self.height = height
+        self.sub_exercises = sub_exercises
+        self.__post_init__()
+
     def __post_init__(self) -> None:
-        """Checks that one of the arguments reps, duration or distance is set.
+        """Validate the exercise and normalize its name.
 
         Raises:
-            ValueError: Is raised if reps, duration and
-                distance attributes are all None.
+            TypeError: If an exercise without sub-exercises has no name.
+            ValueError: If no reps, duration, or distance are set, or a complex
+                has a sub-exercise with its own weight, distance, height,
+                duration, or sub-exercises.
         """
         if not any([self.reps, self.duration, self.distance]):
             raise ValueError("Reps, duration or distance needs to be set.")
@@ -62,7 +122,9 @@ class Exercise:
                     + "only be set for the entire complex."
                 )
         else:
-            self.name = string.capwords(cast("str", self.name).strip())
+            if self.name is None:
+                raise TypeError("name must be a string when sub_exercises is None")
+            self.name = string.capwords(self.name.strip())
 
     @classmethod
     def from_dict(cls, exercise_dict: dict[str, Any]) -> Self:
