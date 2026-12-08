@@ -1,4 +1,6 @@
+from dataclasses import FrozenInstanceError
 from datetime import timedelta
+from json import dumps, loads
 
 import pytest
 from hypothesis import given, settings
@@ -123,7 +125,7 @@ class TestExercise:
         }
         assert out_dict["name"] == "3 Clean + 1 Jerk"
         assert out_dict["reps"] == 5
-        assert out_dict["weight"] == "50 lb"
+        assert out_dict["weight"] == {"value": 50, "unit": "lb"}
         clean_dict = {"name": "Clean", "reps": 3}
         jerk_dict = {"name": "Jerk", "reps": 1}
         assert clean_dict in out_dict["sub_exercises"]
@@ -144,25 +146,104 @@ class TestExercise:
         re_read_exercise = Exercise.from_dict(exercise_dict=out_dict)
         assert exercise == re_read_exercise
 
+    def test_reads_legacy_complex(self) -> None:
+        exercise = Exercise.from_dict(
+            {
+                "name": "Old label",
+                "duration": "01:30",
+                "weight": "50 lb",
+                "sub_exercises": [{"name": "clean", "reps": 3}],
+            }
+        )
+        assert exercise == Exercise.complex(
+            [Exercise("Clean", reps=3)],
+            duration=timedelta(seconds=90),
+            weight=Weight(50, "lb"),
+        )
+
+    def test_complex_copies_children_and_is_immutable(self) -> None:
+        clean = Exercise("clean", reps=3)
+        children = [clean]
+        exercise = Exercise.complex(children, reps=2)
+        children.append(Exercise("row", distance=Distance(50, "m")))
+        name_field = "name"
+        with pytest.raises(FrozenInstanceError):
+            setattr(clean, name_field, "Jerk")
+        assert exercise.sub_exercises == (clean,)
+        assert exercise.name == "3 Clean"
+        assert Exercise.from_dict(exercise.to_dict()) == exercise
+
+    def test_rejects_empty_complex(self) -> None:
+        with pytest.raises(ValueError, match="at least one sub-exercise"):
+            Exercise.complex([], reps=1)
+
+    def test_rejects_nested_complex(self) -> None:
+        child = Exercise.complex([Exercise("clean", reps=3)], reps=1)
+        with pytest.raises(ValueError, match="complexes cannot be nested"):
+            Exercise.complex([child], reps=1)
+
+    @pytest.mark.parametrize(
+        "data",
+        [
+            {"name": "row", "reps": -1},
+            {"name": "row", "reps": 1, "duration": "-1h"},
+            {"name": "row", "reps": 1, "duration_us": -1},
+            {"name": "row", "reps": 1, "distance": "-1 m"},
+            {"name": "row", "reps": 1, "height": "-1 m"},
+            {"name": "row", "distance": "0 m"},
+            {"name": "row", "reps": 1, "duration": "nonsense"},
+        ],
+    )
+    def test_rejects_invalid_values(self, data: dict[str, object]) -> None:
+        with pytest.raises(
+            ValueError, match=r"nonnegative|positive value|Invalid duration"
+        ):
+            Exercise.from_dict(data)
+
+    def test_rejects_text_reps(self) -> None:
+        with pytest.raises(TypeError, match="reps must be an integer"):
+            Exercise.from_dict({"name": "squat", "reps": "five"})
+
+    def test_round_trip_preserves_zeros_and_small_measurements(self) -> None:
+        exercise = Exercise(
+            "row",
+            reps=0,
+            duration=timedelta(),
+            weight=Weight(-1e-7, "kg"),
+            distance=Distance(1e-8, "m"),
+            height=Distance(0, "cm"),
+        )
+        data = exercise.to_dict()
+        assert data["duration_us"] == 0
+        assert data["reps"] == 0
+        assert data["height"] == {"value": 0, "unit": "cm"}
+        assert Exercise.from_dict(loads(dumps(data))) == exercise
+
+    def test_round_trip_preserves_long_duration_to_the_microsecond(self) -> None:
+        exercise = Exercise("hold", duration=timedelta(days=400_000, microseconds=1))
+        assert Exercise.from_dict(loads(dumps(exercise.to_dict()))) == exercise
+
+    def test_rejects_conflicting_duration_fields(self) -> None:
+        with pytest.raises(ValueError, match="either duration_us or duration"):
+            Exercise.from_dict({"name": "hold", "duration_us": 0, "duration": "01:30"})
+
     @given(
         string=from_regex(r"([A-Za-z]+\s+)+"),
         reps=integers(min_value=1, max_value=1_000),
-        duration=timedeltas(
-            min_value=timedelta(seconds=1), max_value=timedelta(hours=2)
-        ),
+        duration=timedeltas(min_value=timedelta(), max_value=timedelta(days=7)),
         weight=builds(
             Weight,
-            value=floats(min_value=0.1, max_value=100),
+            value=floats(min_value=-100, max_value=100),
             unit=sampled_from(WeightUnit),
         ),
         distance=builds(
             Distance,
-            value=floats(min_value=0.1, max_value=1_000),
+            value=floats(min_value=0, max_value=1_000),
             unit=sampled_from(DistanceUnit),
         ),
         height=builds(
             Distance,
-            value=floats(min_value=0.1, max_value=10),
+            value=floats(min_value=0, max_value=10),
             unit=sampled_from(DistanceUnit),
         ),
     )

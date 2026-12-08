@@ -2,6 +2,28 @@
 
 Python models for exercises, AMRAP workouts, distances, and weights.
 
+## Exercise data
+
+`Exercise.to_dict()` writes JSON-compatible data with measurements stored as
+numeric values and unit symbols and durations stored as integer microseconds.
+`Exercise.from_dict()` also reads the earlier measurement and duration strings,
+such as `"50 lb"` and `"01:30"`. An explicitly set zero is kept in stored data.
+
+```json
+{"name": "Row", "distance": {"value": 500, "unit": "m"}, "duration_us": 90000000}
+```
+
+Exercises require positive reps, duration, or distance. Those fields and height
+cannot be negative. Measurements support finite signed values, so a weight can
+represent assistance. Conversion and equality use the same SI value, rounded
+once to a finite float. Use `Exercise.complex([...], reps=...)` to build a
+nonempty complex with a name derived from its component exercises.
+
+Exercise and AMRAP prescriptions are immutable. They copy their component
+sequences, so editing the original list has no effect on the prescription.
+An AMRAP needs at least one exercise, a positive duration and repeat count,
+and nonnegative rest when supplied.
+
 ## Development
 
 Use Python 3.14 and uv 0.13.1 or later. The `.python-version` file selects
