@@ -1,89 +1,53 @@
 ---
-default_stages: [commit, push]
-files: . # ^src/
+minimum_pre_commit_version: "4.7.0"
+default_stages: [pre-commit, pre-push]
+default_install_hook_types: [pre-commit, pre-push]
 
 repos:
-  - repo: local
-    hooks:
-      - id: mypy
-        name: mypy
-        entry: poetry run mypy --config-file pyproject.toml
-        language: system
-        types: [python]
-
-  - repo: local
-    hooks:
-      - id: isort
-        name: isort
-        entry: poetry run isort --settings-path pyproject.toml
-        language: system
-        types: [python]
-
-  - repo: local
-    hooks:
-      - id: black
-        name: black
-        entry: poetry run black --config pyproject.toml
-        types: [python]
-        language: system
-
-  - repo: local
-    hooks:
-      - id: flake8
-        name: flake8
-        entry: poetry run flake8
-        types: [python]
-        language: system
-
-  - repo: local
-    hooks:
-      - id: pylint
-        name: pylint
-        entry: poetry run pylint ./src --rcfile pyproject.toml
-        types: [python]
-        language: system
-
-  - repo: local
-    hooks:
-      - id: bandit
-        name: bandit
-        entry: poetry run bandit -c pyproject.toml
-        types: [python]
-        language: system
-
-  - repo: https://github.com/Lucas-C/pre-commit-hooks-safety
-    rev: v1.3.1
-    hooks:
-    - id: python-safety-dependencies-check
-      types: [python]
-      language: system
-
-  - repo: local
-    hooks:
-      - id: pyupgrade
-        name: pyupgrade
-        entry: poetry run pyupgrade --py311-plus
-        types: [python]
-        language: system
-
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.4.0
+    rev: v6.0.0
     hooks:
       - id: check-added-large-files
-        args:
-          - "--maxkb=10000"
-      - id: check-yaml
-      - id: check-toml
-      - id: check-json
-      - id: check-xml
-      - id: end-of-file-fixer
-        exclude: LICENSE
-      - id: trailing-whitespace
-      - id: check-merge-conflict
-      - id: mixed-line-ending
-      - id: debug-statements
+        args: [--maxkb=1000]
       - id: check-case-conflict
-      - id: check-docstring-first
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-yaml
+      - id: check-json
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=lf]
       - id: name-tests-test
         args: [--pytest-test-first]
-      - id: pretty-format-json
+
+  # Local hooks use the same uv.lock versions as the CLI, editor, and CI.
+  - repo: local
+    hooks:
+      - id: uv-lock
+        name: Check dependency lockfile
+        entry: uv lock --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+      - id: ruff-check
+        name: Ruff lint
+        entry: uv run --locked ruff check
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ruff-format
+        name: Ruff format check
+        entry: uv run --locked ruff format --check
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ty
+        name: Type check with ty
+        entry: uv run --locked ty check --error-on-warning
+        language: system
+        files: ^(src|tests)/.*\.pyi?$
+        pass_filenames: false
+        require_serial: true

@@ -1,20 +1,17 @@
-# pylint: disable=no-value-for-parameter
+"""String enums with value-based membership checks."""
 
 from enum import EnumMeta, StrEnum
-from typing import Any
 
 
 class MetaEnum(EnumMeta):
-    """
-    MetaEnum class with contains method.
-    """
+    """MetaEnum class with contains method."""
 
-    def __contains__(cls, item: Any) -> bool:
-        """
-        Checks whether enum contains given item
+    # Keep the existing keyword name for callers of this method.
+    def __contains__(cls, item: object) -> bool:  # ty: ignore[lost-keyword-for-regular-parameter]
+        """Checks whether enum contains given item.
 
         Args:
-            item (Any): Item to check.
+            item (object): Item to check.
 
         Returns:
             bool: True if item in enum and False otherwise.
@@ -27,6 +24,4 @@ class MetaEnum(EnumMeta):
 
 
 class BetterStrEnum(StrEnum, metaclass=MetaEnum):
-    """
-    Better StrEnum class with contains method.
-    """
+    """Better StrEnum class with contains method."""

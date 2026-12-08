@@ -1,23 +1,57 @@
-.PHONY: deps
+.DEFAULT_GOAL := help
+UV ?= uv
+
+.PHONY: help deps hooks format lint typecheck test pre_commit build check audit package_name package_folder package_version
+
+help:
+	@printf '%s\n' \
+	  'make deps       Install the locked development environment' \
+	  'make hooks      Install commit and push hooks' \
+	  'make format     Apply Ruff fixes and formatting' \
+	  'make lint       Check Python lint rules' \
+	  'make typecheck  Check types with ty' \
+	  'make test       Run tests with branch coverage' \
+	  'make pre_commit Run all hooks on all tracked files' \
+	  'make build      Build a wheel and source distribution' \
+	  'make check      Run the same quality checks as CI' \
+	  'make audit      Audit locked dependencies (network required)'
+
 deps:
-	poetry install
+	$(UV) sync --locked
 
-.PHONY: test
+hooks:
+	$(UV) run --locked pre-commit install
+
+format:
+	$(UV) run --locked ruff check --fix .
+	$(UV) run --locked ruff format .
+
+lint:
+	$(UV) run --locked ruff check .
+
+typecheck:
+	$(UV) run --locked ty check --error-on-warning
+
 test:
-	poetry run pytest -c pyproject.toml --cov=./src
+	$(UV) run --locked pytest tests
 
-.PHONY: pre_commit
 pre_commit:
-	poetry run pre-commit run -a
+	$(UV) run --locked pre-commit run --all-files --show-diff-on-failure
 
-.PHONY: package_name
+build:
+	$(UV) build --no-sources
+
+check: pre_commit test build
+
+audit:
+	$(UV) export --quiet --locked --all-groups --no-emit-project --output-file .audit-requirements.txt
+	$(UV) run --locked pip-audit --strict --require-hashes --disable-pip -r .audit-requirements.txt
+
 package_name:
-	@poetry version | cut -f 1 -d " "
+	@$(UV) version | cut -d ' ' -f 1
 
-.PHONY: package_folder
 package_folder:
-	@echo $(shell make package_name) | sed "s/-/_/g"
+	@$(UV) version | cut -d ' ' -f 1 | tr '-' '_'
 
-.PHONY: package_version
 package_version:
-	@poetry version | cut -f 2 -d " "
+	@$(UV) version --short

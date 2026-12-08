@@ -1,18 +1,18 @@
+"""Parsing and unit conversion for distance and weight measurements."""
+
 from __future__ import annotations
 
 import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Self
+from typing import Self, cast
 
 from workout_tracker.better_enum import BetterStrEnum
 
 
-def get_value_and_unit(
-    string: str,
-) -> tuple[float, DistanceUnit | WeightUnit]:
-    """
-    Extracts the value and unit from a string.
+def get_value_and_unit(string: str) -> tuple[float, str]:
+    """Extracts the value and unit from a string.
+
     Expects only one number and one word in the given input string.
 
     Args:
@@ -24,14 +24,14 @@ def get_value_and_unit(
         UnknownUnitError: If unit is unknown.
 
     Returns:
-        tuple[float, DistanceUnit | WeightUnit]: Value and unit
+        tuple[float, str]: Value and unit.
     """
     if len(values := re.findall(r"\d+\.?\d*", string)) != 1:
         raise ValueError("Input text needs to contain exactly one number!")
     if len(units := re.findall(r"[^\d\W]+", string)) != 1:
         raise ValueError("Input text needs to contain exactly one unit!")
 
-    unit = units[0]
+    unit = cast("str", units[0])
     if (unit not in DistanceUnit) and (unit not in WeightUnit):
         raise UnknownUnitError(f"The input unit of {unit} is unknown.")
 
@@ -57,9 +57,7 @@ UNIT_CONVERSIONS = {
 
 
 class DistanceUnit(BetterStrEnum):
-    """
-    Class to store all valid distance units
-    """
+    """Class to store all valid distance units."""
 
     KM = "km"
     M = "m"
@@ -71,9 +69,7 @@ class DistanceUnit(BetterStrEnum):
 
 
 class WeightUnit(BetterStrEnum):
-    """
-    Class to store all valid weight units
-    """
+    """Class to store all valid weight units."""
 
     KG = "kg"
     LB = "lb"
@@ -82,16 +78,13 @@ class WeightUnit(BetterStrEnum):
 
 @dataclass
 class Unit:
-    """
-    Handles a measurement unit
-    """
+    """Handles a measurement unit."""
 
     name: str
     in_si: float
 
     def from_si(self, value: float) -> float:
-        """
-        Translates value to SI units
+        """Translates value to SI units.
 
         Args:
             value (float): Value in given unit.
@@ -102,8 +95,7 @@ class Unit:
         return value / self.in_si
 
     def to_si(self, value: float) -> float:
-        """
-        Translates value from SI units
+        """Translates value from SI units.
 
         Args:
             value (float): Value in SI units.
@@ -115,19 +107,17 @@ class Unit:
 
 
 class Measurement(ABC):
-    """
-    Class to handle distance measurement together with its unit.
-    """
+    """Class to handle distance measurement together with its unit."""
 
     @abstractmethod
-    def __init__(self, value: float, unit: DistanceUnit | WeightUnit) -> None:
+    def __init__(self, value: float, unit: str) -> None:
+        """Store the measurement and its unit conversion."""
         self.value = value
         self.si_unit = "Undefined"
         self.unit = Unit(name=str(unit), in_si=UNIT_CONVERSIONS[unit])
 
     def __str__(self) -> str:
-        """
-        Represents measurement as string in given unit
+        """Represents measurement as string in given unit.
 
         Returns:
             str: Measurement and unit
@@ -135,9 +125,7 @@ class Measurement(ABC):
         return str(self.value) + " " + self.unit.name
 
     def __eq__(self, other: object) -> bool:
-        """
-        Check equality between instances. Returns True if object is of the
-        same class and represents the same value in SI units.
+        """Compare measurements of the same class in SI units.
 
         Args:
             other (object): Object to compare self to.
@@ -154,8 +142,7 @@ class Measurement(ABC):
 
     @property
     def si_value(self) -> float:
-        """
-        Get value of measurement in SI units.
+        """Get value of measurement in SI units.
 
         Returns:
             float: Measurement value in SI units.
@@ -164,8 +151,7 @@ class Measurement(ABC):
 
     @classmethod
     def from_str(cls, string: str) -> Self:
-        """
-        Generates an instance of the values given in a string.
+        """Generates an instance of the values given in a string.
 
         Args:
             string (str): String consisting of a number and a word denoting
@@ -179,17 +165,14 @@ class Measurement(ABC):
 
 
 class Distance(Measurement):
-    """
-    Class to handle distance measurement together with its unit.
-    """
+    """Class to handle distance measurement together with its unit."""
 
-    def __init__(self, value: float, unit: DistanceUnit) -> None:
-        """
-        Class to handle distance measurement together with its unit.
+    def __init__(self, value: float, unit: str) -> None:
+        """Class to handle distance measurement together with its unit.
 
         Args:
             value (float): Value of the distance measurement.
-            unit (DistanceUnit): Unit of the distance.
+            unit (str): Unit of the distance.
 
         Raises:
             UnknownUnitError: If given distance unit is unknown.
@@ -201,17 +184,14 @@ class Distance(Measurement):
 
 
 class Weight(Measurement):
-    """
-    Class to handle weight measurement together with its unit.
-    """
+    """Class to handle weight measurement together with its unit."""
 
-    def __init__(self, value: float, unit: WeightUnit) -> None:
-        """
-        Class to handle weight measurement together with its unit.
+    def __init__(self, value: float, unit: str) -> None:
+        """Class to handle weight measurement together with its unit.
 
         Args:
             value (float): Value of the weight measurement.
-            unit (WeightUnit): Unit of the weight.
+            unit (str): Unit of the weight.
 
         Raises:
             UnknownUnitError: Is raised if weight unit is not known.
