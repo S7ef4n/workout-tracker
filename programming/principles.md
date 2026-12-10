@@ -102,8 +102,13 @@ Brief gymnastics practice or submaximal upper-body work can fit between aerobic 
 Base the session on repeated efforts in one cyclical modality.
 Options include running, rowing, biking, SkiErg, and skipping when the athlete can sustain a steady rhythm.
 Set the work distance or duration, target effort, and recovery.
-Bouts can range from 50 m sprints to 8–10-minute intervals.
 Guide output with pace, power, or cadence, using heart rate as a secondary check.
+
+Choose the format to match the goal, from short sprints to controlled 8–10-minute efforts.
+On harder conditioning weeks, the interval day can be sprint-focused.
+Use generous recovery for speed work and shorter recovery to train repeat-sprint ability.
+Warm up progressively, put fast running on a day when the athlete can sprint well, and keep the dose small if the week already includes demanding lower-body work.
+[Research and example sessions](sources/endurance-intervals-and-sprints.md)
 
 A brief gymnastics or upper-body strength element can precede the work bouts if the athlete can still hit the target output across repeats.
 
@@ -141,9 +146,10 @@ Use the strength emphasis of the week or two-week block to guide endurance work.
 
 | Strength emphasis | Endurance emphasis |
 | --- | --- |
-| Volume phase with more lifting reps | Allow harder intervals, such as fast 400 m repeats, and keep base work aerobic, including any fartlek. |
+| Volume phase with more lifting reps | Allow harder intervals, such as fast 400 m repeats or sprint work, when recovery supports them. Keep base work aerobic, including any fartlek. |
 | Intensity phase with heavier loads and fewer reps | Favor steady Zone 2 on the base day and longer, controlled efforts on the interval day. |
 
+A heavier lifting week can still include a few short sprints with full recovery if speed is a priority and the athlete can hit the intended output.
 For more advanced athletes, shift gradually from higher lifting volume and harder endurance work toward heavier lifting and more aerobic work.
 The pairing can also change weekly or every two weeks, especially for less advanced athletes.
 
