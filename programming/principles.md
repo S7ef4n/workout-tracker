@@ -60,13 +60,13 @@ Keep snatch and clean & jerk as the main lifts practiced and progressed across t
 
 Use a power snatch and full clean & jerk, or a full snatch and power clean & jerk.
 Use both pairings across the cycle.
-Pair the power lift with a heavy squat in the same session.
 
-Target two moderately heavy squat-pattern exposures.
-The paired squat and full lift can cover both.
+When filling the overview, use two moderately heavy squat-pattern exposures as a planning guide.
+A full lift on one day and a squat on the power-lift day are a starting point.
+Move the supporting squat to another training day when that better fits the session intent and surrounding workload.
 Squat variations and loaded lunges can also count.
-Each substitution must preserve any planned squat exposure in the same session.
-For example, if a deadlift replaces a full clean that counted toward the squat target, program a squat variation in that session.
+When substituting a lift, check that the week or two-week block still covers the squat pattern and adjust the placement as needed.
+Use the summary to track days with squat work and the load and volume to judge the dose.
 Choose a challenging load for the athlete, lift, and session that allows sound, repeatable reps at the intended pace.
 
 ## Session types
@@ -88,7 +88,7 @@ Choose a barbell load that meaningfully limits pace or set size alongside the me
 Use continuous mixed-modal work or intervals.
 One interval format starts with the heavy lift, follows with a more metabolically demanding movement, then gives the athlete time to recover before the next bout.
 
-When this day features the power lift, favor including the paired squat in the conditioning.
+If the heavy conditioning session includes the supporting squat, favor programming it within the conditioning.
 A separate squat block in the same session can also work.
 
 ### Aerobic base training
