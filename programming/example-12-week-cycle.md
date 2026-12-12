@@ -11,7 +11,7 @@ For the [three-day schedule](principles.md#three-days-per-week), choose one inte
 | --- | --- | --- | --- | --- |
 | 1–3 | Accumulate volume at 65–75% | Build duration | Aerobic power, sprint speed, repeated sprints | Efficient movement, gymnastics and muscular endurance |
 | 4 | Deload | Easy maintenance | Fewer controlled efforts | Technique and skill practice |
-| 5–7 | Build strength at 72–85% | Maintain or extend duration | Threshold, sprint speed, anaerobic capacity | High-intensity mixed-modal work |
+| 5–7 | Build strength at 72–85% | Maintain or extend duration | Threshold, sprint speed, Friday bike sprints | High-intensity mixed-modal work |
 | 8 | Deload | Easy maintenance | Fewer controlled efforts | Technique and skill practice |
 | 9–11 | Lift heavier at 80–90% with fewer reps | Steady Zone 2 | Aerobic power, low-volume sprints, longer controlled efforts | Heavy conditioning and repeatable power |
 | 12 | Reduce volume and fatigue | Easy maintenance | Short, comfortable efforts | Reduce conditioning stress |
@@ -35,12 +35,27 @@ Allow time for a progressive warm-up and cooldown within the session cap.
 | 4 | Deload | Shorten the session | Recovery | Row 3 × 3 min comfortably, 2 min easy |
 | 5 | 72–78% | Maintain usual duration | Threshold | Bike 3 × 8 min at a challenging, sustainable output, 2 min easy |
 | 6 | 75–82% | Extend if comfortable | Sprint speed | Run 5 × 40 m at top speed, 3–4 min full recovery |
-| 7 | 78–85% | Maintain duration | Anaerobic capacity | Bike 3 × 20 s all-out, 2 min very easy |
+| 7 | 78–85% | Maintain duration | Anaerobic capacity and aerobic maintenance | Friday 3 × 20 s all-out after lifting, Saturday 2 × 8 min controlled (see below) |
 | 8 | Deload | Shorten the session | Recovery | Row 3 × 4 min comfortably, 2 min easy |
 | 9 | 80–85% | Steady Zone 2 | Aerobic power | Repeat Week 1 on the same bike and compare average watts at similar effort |
 | 10 | 82–87% | Steady Zone 2 | Sprint speed | Run 4 × 50 m at top speed, 4–5 min full recovery |
 | 11 | 85–90%, few reps | Steady Zone 2 | Sustained aerobic work | Bike 3 × 8 min below Week 5 effort, 2 min easy |
 | 12 | Reduce load and reps | Easy maintenance | Recovery | Bike 3 × 3 min comfortably, 2 min easy |
+
+## Combining lifting and intervals
+
+**Week 7, Friday.**
+Use the [separate lifting and bike blocks](sources/post-activation-performance-enhancement.md#friday-conditioning-options) in place of the usual heavy mixed-modal workout.
+After the assigned heavy lift, allow 5–8 min to recover and build up on the bike.
+Ride 3 × 20 s all-out with 2 min very easy pedaling between efforts.
+
+**Week 7, Saturday.**
+Ride 2 × 8 min at a controlled aerobic pace with 2 min easy between efforts.
+Switch to easy continuous work if the legs still feel heavy.
+
+**Week 9, optional Monday power work.**
+If squats are programmed, try the [PAPE pairing](sources/post-activation-performance-enhancement.md#trying-a-power-pairing) in place of accessories.
+After a crisp heavy double, rest 4–5 min and perform two or three maximal countermovement jumps.
 
 ## Choosing a variation
 
@@ -54,7 +69,7 @@ Keep a familiar session when comparison matters and swap formats when the surrou
 | Rowing is the priority | Substitute 6 × 2½ min hard rowing with 2½ min easy for an aerobic power session. |
 | Running is the priority and legs are fresh | Substitute 6 × 400 m near current 5K pace with 90 s easy between reps for an aerobic power session. |
 | Friday leaves the legs heavy | Reduce 4 × 4 to 3 × 4 if output holds, or move speed work to Wednesday and use Saturday for skills. |
-| Mixed-modal work already includes repeated sprints or all-out bike bouts | Replace the overlapping session in Week 3 or 7 with controlled aerobic repeats. |
+| Mixed-modal work already includes repeated sprints or all-out bike bouts | Use controlled aerobic repeats in Week 3 or omit the separate Friday bike block in Week 7. |
 
 For speed work, build up through progressively faster strides and stop if speed or mechanics decline.
 Keep the full recovery and cut a rep if time is short.
