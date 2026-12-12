@@ -1,179 +1,156 @@
 # Programming principles
 
-Prioritize all-around CrossFit performance over 12 weeks.
-Use dedicated strength and endurance sessions to build capacity and mixed-modal workouts to practice applying it under fatigue.
-Preserve broader athletic skills such as sprinting, jumping, and changing direction across the cycle.
+Build all-around CrossFit performance over 12 weeks.
+Use dedicated strength and endurance sessions to build capacity, then practice applying it under fatigue in mixed-modal workouts.
+Include gymnastics every week and make room for sprinting, jumping, and changing direction across the cycle.
 Track progress in regular sessions through load, movement quality, pace, and repeatable power.
 
-See the [example 12-week cycle](example-12-week-cycle.md) for phase goals and weekly intentions.
+The [example 12-week cycle](example-12-week-cycle.md) shows how to put these principles into practice.
 
 ## Weekly structure
 
 Give each session one primary goal.
 Keep most sessions under 45 minutes and plan some around 30 minutes.
-Keep every session under 60 minutes including warm-up, setup, transitions, rest, and cooldown.
-Allow extra time for the dedicated strength day or a longer aerobic session when needed.
-When time is tight, replace a lower-priority exercise or drop accessories before cutting the warm-up or recovery between efforts.
+Dedicated strength or longer aerobic work may take more time, but keep every session under 60 minutes including warm-up, setup, transitions, rest, and cooldown.
+If time is short, drop accessories or replace a lower-priority exercise before cutting the warm-up or recovery between efforts.
 
-Move workouts and shift their emphasis to suit the week's priorities, the athlete's recovery, and the demands of nearby sessions.
-Distribute compatible work across sessions while preserving the planned lifting exposures, endurance work, and weekly gymnastics practice.
-Schedule maximal sprints and technically demanding lifts when the athlete is fresh enough to perform them well.
-Where possible, separate demanding lower-body sessions with easy aerobic work, low-fatigue skill practice, or rest.
+Move sessions and shift their emphasis as priorities and recovery change.
+Keep the planned lifting, endurance, and gymnastics work, but distribute it across sessions as needed.
+Schedule maximal sprints and technical lifts when the athlete is fresh.
+Where possible, separate demanding lower-body sessions with easy aerobic work, light skill practice, or rest.
 
 ### Five days per week
 
 Train three days, rest one day, train two days, then rest one day.
-Cover dedicated strength, aerobic base training, CrossFit and skill practice, heavy conditioning, and endurance intervals each week.
+Each week includes dedicated strength, aerobic base training, CrossFit and skill practice, heavy conditioning, and endurance intervals.
 No session has a fixed weekday.
-Swap the heavy conditioning and CrossFit sessions as needed, or spread skill practice across both.
 
-For example, if heavy cleans and box jumps would compromise the next day's sprints, schedule the sprints after an easy aerobic day.
-Use the day after heavy conditioning for low-fatigue skill practice.
+For example, if heavy cleans and box jumps would compromise the next day's sprints, move the sprints to follow an easy aerobic day.
+Use the day after heavy conditioning for light skill practice.
 
 ### Three days per week
 
-Plan two-week blocks of six workouts, spacing the three sessions each week where possible.
-Each block uses all five session types, with a second CrossFit and skill session.
-The table shows one possible order.
+Space the three sessions out when possible.
+Over two weeks, cover the same five session types and add a second CrossFit and skill session.
+Keep gymnastics practice in both weeks.
 
 | Week | Session 1 | Session 2 | Session 3 |
 | --- | --- | --- | --- |
-| 1 | Dedicated strength | CrossFit and skill practice, usually skill-led | Endurance intervals |
-| 2 | Heavy day at a high heart rate | Aerobic base training | CrossFit and skill practice, usually harder mixed-modal work |
+| 1 | Dedicated strength | CrossFit focused on skill practice | Endurance intervals |
+| 2 | Heavy conditioning | Aerobic base training | CrossFit focused on harder mixed-modal work |
 
-Adjust the two CrossFit sessions to the block's workload while keeping gymnastics practice weekly.
-A CrossFit session can also give a priority lift or endurance modality extra practice between dedicated sessions.
+Change the order and emphasis to suit the block.
+Either CrossFit session can include extra practice on a priority lift or endurance activity.
 
 ## Lifting targets
 
-Apply these targets each week in the five-day program and across each two-week block in the three-day program.
-Apply cycle loading percentages to the primary strength lifts.
-Choose Olympic lifting loads according to the athlete's technical quality and individual ability.
-Schedule a heavy snatch on one heavy day and a heavy clean & jerk on the other.
-Rotate each lift between the dedicated strength day and the heavy day at a high heart rate across the cycle.
+Apply these targets each week on the five-day schedule and across each two-week block on the three-day schedule.
 
-Let the workout's intent guide occasional substitutions on either heavy day.
-A clean & jerk can give way to a thruster, a power snatch or clean, a snatch or clean pull, or a deadlift.
-A full snatch can give way to a snatch balance.
-Match the replacement's load, reps, and format to the intended strength or heavy-conditioning stimulus.
-Keep snatch and clean & jerk as the main lifts practiced and progressed across the cycle; substitutions should support that work.
+### Pair the lifts
 
-Use a power snatch and full clean & jerk, or a full snatch and power clean & jerk.
-Use both pairings across the cycle.
+Assign a heavy snatch to dedicated strength and a heavy clean & jerk to heavy conditioning, or vice versa.
+Give both lifts time in each session type across the cycle.
+Pair a power snatch with a full clean & jerk or a full snatch with a power clean & jerk.
+Use both pairings over the 12 weeks.
 
-When filling the overview, use two moderately heavy squat-pattern exposures as a planning guide.
-A full lift on one day and a squat on the power-lift day are a starting point.
-Move the supporting squat to another training day when that better fits the session intent and surrounding workload.
+Apply the cycle's loading percentages to the primary strength lifts, such as the back squat.
+For Olympic lifts, choose a challenging load the athlete can repeat with sound technique at the intended pace.
+Adjust the targets in [lighter weeks](#lighter-weeks).
+
+### Plan squat work
+
+Aim for two moderately heavy squat-pattern exposures.
+A typical pairing is a full snatch or clean on one day and a squat on the day of the power variation.
+Move the squat to another session if it fits better there.
 Squat variations and loaded lunges can also count.
-When substituting a lift, check that the week or two-week block still covers the squat pattern and adjust the placement as needed.
+
 Track movement coverage separately from strength progression.
-For example, high-rep goblet squats cover the pattern but may contribute little to maximal squat strength.
-When squat strength is a priority, keep a recurring barbell squat in the week or two-week block and record load, sets, reps, and effort.
-Choose a challenging load for the athlete, lift, and session that allows sound, repeatable reps at the intended pace.
+High-rep goblet squats cover the movement but may do little for maximal squat strength.
+When squat strength is a priority, program a recurring barbell squat and record load, sets, reps, and effort.
+
+### Make occasional substitutions
+
+Keep the snatch and clean & jerk as the main Olympic lifts throughout the cycle.
+On either heavy day, the clean & jerk can give way to a thruster, power snatch, power clean, snatch pull, clean pull, or deadlift.
+A snatch balance can replace the full snatch.
+Match the load, reps, and format to the session's goal and recheck squat coverage after any substitution.
 
 ## Session types
 
 ### Dedicated strength
 
-Build around the assigned lift or its occasional substitute.
-For each main lift, usually aim for 4–6 work sets and at least 12 work reps.
-Allow fewer reps during heavy, low-volume phases and lighter weeks.
-Increase load in small steps toward the planned top load.
-Set reps and rest to suit the lift and phase. [Trainingsplanung 1.0](sources/trainingsplanung-1.0.md#turn-weekly-targets-into-sessions)
+Start with the assigned lift or its substitute.
+For each main lift, usually aim for 4–6 work sets totaling at least 12 reps.
+Fewer reps may be appropriate during heavy, low-volume phases and lighter weeks.
+Build toward the planned top load in small steps and [adjust reps and rest to the lift and phase](sources/trainingsplanung-1.0.md#turn-weekly-targets-into-sessions).
+Choose supporting work for the week's priorities, such as squats, upper-body strength, or core work.
 
-After a full snatch or clean, supporting work can emphasize squats, upper-body strength, or core, depending on the week's priorities.
-Set accessory volume according to its purpose.
-
-When explosive power is a priority, occasionally pair a planned heavy set with a few related explosive reps after full recovery.
-For example, follow a crisp squat double with two or three countermovement jumps after several minutes of rest.
-Use the pairing in place of accessory work and drop it if speed or movement quality falls.
+When explosive power is a priority, occasionally follow a planned heavy set with a few related explosive reps after full recovery.
+Use this [power pairing](example-12-week-cycle.md#week-9) in place of accessories and skip it if speed or movement quality falls.
 See [post-activation performance enhancement (PAPE)](sources/post-activation-performance-enhancement.md) for the rationale and examples.
 
 ### Heavy day at a high heart rate
 
-Choose one of two formats for the assigned lift or its substitute.
+Choose one of two [heavy conditioning formats](sources/post-activation-performance-enhancement.md#friday-conditioning-options) for the assigned lift or its substitute.
 
-- **Heavy mixed-modal work.** Use continuous work or intervals with a barbell load that meaningfully limits pace or set size alongside the metabolic demand.
-  For example, start each bout with heavy power cleans, follow with a hard bike effort and rest for the remainder.
-- **Heavy lifting followed by intense intervals.** Complete a short heavy block while fresh, recover, then perform 3 × 20 s all-out on the bike with 2 min very easy pedaling between efforts.
-  Use this format when the athlete needs focused lifting practice and a brief anaerobic stimulus.
+- **Heavy mixed-modal work.** Use continuous work or intervals with a barbell load heavy enough to limit pace or set size.
+  For example, start each round with heavy power cleans, ride hard, then rest for the remainder of the round.
+- **Heavy lifting followed by intense intervals.** Complete a short heavy block while fresh, recover, then perform brief all-out intervals.
+  The [Week 7 example](example-12-week-cycle.md#week-7) pairs focused lifting with anaerobic work on the bike.
 
-Count hard efforts in this session toward the week's interval work and adjust nearby sessions accordingly.
-See [heavy conditioning examples](sources/post-activation-performance-enhancement.md#friday-conditioning-options) for timing and how these sessions differ from power pairings.
-
-If the heavy conditioning session includes the supporting squat, favor programming it within the conditioning.
-A separate squat block in the same session can also work.
-
-### Aerobic base training
-
-Choose one main endurance modality per session.
-Repeat a modality often enough to compare pace or power at a similar easy effort.
-Keep the work easy and sustained, with room for controlled pace changes.
-For variety, try a short block of [controlled bike surges](sources/aerobic-base-microintervals.md) within an easy ride.
-Return to steady pedaling if breathing or leg effort stops feeling easy.
-Brief gymnastics practice or submaximal upper-body work can fit between aerobic blocks if endurance time, easy effort, and rep quality hold.
-
-### Endurance intervals
-
-Develop endurance across the full spectrum from maximal sprint speed to sustained aerobic efforts.
-Maintain regular easy aerobic work.
-Across the cycle, rotate the emphasis among sprint speed, repeat-sprint ability, anaerobic capacity, aerobic power, and threshold work.
-Revisit selected sessions to compare output at a similar effort.
-
-Choose one primary interval stimulus per session after reviewing the week's mixed-modal work.
-Protect opportunities for maximal sprint speed, aerobic power, and sustained threshold work.
-Use occasional dedicated repeated sprints or anaerobic intervals when grip, skill, or transitions limit power in the other sessions.
-
-Base the session on repeated efforts in one cyclical modality.
-Options include running, rowing, biking, SkiErg, and skipping when the athlete can sustain a steady rhythm.
-Set the work distance or duration, target output, number of repetitions, and recovery.
-Guide output with pace, power, or cadence, using heart rate as a secondary check.
-
-Distinguish the intensity of each effort from the fatigue of the whole session.
-Consider mechanical, neuromuscular, and metabolic demands when choosing the format and placing it in the week.
-A few maximal running sprints with full recovery can place high demands on the legs while causing little breathlessness.
-Prioritize output quality over accumulated fatigue.
-If pace, power, or technique falls outside the session's target, cut repetitions, extend recovery when it fits the goal, or move the session.
-
-Allow about 25–45 minutes for an interval session, including a thorough warm-up.
-Use the weekly interval examples as starting points and swap formats when the surrounding CrossFit workouts call for a different dose or stimulus.
-
-| Stimulus | Effort duration | Recovery between efforts | Primary adaptation |
-| --- | --- | --- | --- |
-| Maximal sprint speed | 3–10 s | Full | Speed and neuromuscular power |
-| Repeat-sprint ability | 3–10 s | Incomplete | Repeated explosive performance |
-| Sprint interval training | 15–30 s | Generous | Anaerobic and aerobic capacity |
-| Short aerobic intervals | 30–90 s | Short | Aerobic power |
-| VO₂max intervals | 2–5 min | Moderate | Maximal aerobic capacity |
-| Threshold intervals | 6–10 min | Short | Sustainable high output |
-
-| Goal | How to run the session |
-| --- | --- |
-| Maximal sprint speed | Allow full recovery between short sprints and stop when speed or mechanics decline. |
-| Repeated-sprint ability | Use brief sprints with incomplete recovery and aim to keep every rep fast. |
-| Anaerobic capacity | Use short all-out bouts on a bike or erg with enough recovery to produce high power again. |
-| Aerobic power | Hold a hard, repeatable output across intervals of several minutes. |
-| Threshold | Sustain a controlled, challenging pace across longer intervals with short recoveries. |
-
-Warm up progressively before fast running, including a few strides at increasing speeds.
-Even a short sprint session needs fresh legs.
-Move it or change the format if the athlete cannot sprint well.
-[Research and example sessions](sources/endurance-intervals-and-sprints.md)
-
-A brief gymnastics or upper-body strength element can precede the work bouts if the athlete can still hit the target output across repeats.
+If a supporting squat is planned, include it in the conditioning when possible or use a separate squat block.
 
 ### CrossFit and skill practice
 
 Use this session for mixed-modal CrossFit, focused skill practice, or both.
-Include hard mixed-modal workouts regularly and adjust the day's emphasis and effort to the rest of the week.
-
-Use either mixed-modal day to practice repeated high-power efforts and recovery between bouts.
-For example, pair a few heavy cleans with a short bike effort and rest before the next round.
-This trains repeated power under fatigue while running sprints give specific practice at accelerating again after a short recovery.
-Count overlapping work when choosing intervals so the week does not duplicate the same demand.
-
-Across the program, practice gymnastics weekly, including within workouts.
+Include hard mixed-modal workouts regularly and adjust the effort to the rest of the week.
+Practice gymnastics within workouts or in separate skill blocks.
 Keep a skill focus for several weeks or rotate it as needed.
+
+Both CrossFit and heavy conditioning can train repeated power under fatigue.
+Short running sprints with incomplete recovery give more specific practice at accelerating repeatedly.
+Count hard efforts from both sessions when choosing endurance intervals.
+
+### Aerobic base training
+
+Choose one main activity and keep the effort conversational.
+Repeat the activity often enough to compare pace or power at a similar effort.
+For variety, add [controlled bike surges](sources/aerobic-base-microintervals.md) to an easy ride.
+Return to steady pedaling if breathing or leg effort stops feeling easy.
+
+Between aerobic blocks, add brief gymnastics or submaximal upper-body work only if effort stays easy, reps stay crisp, and the athlete gets the planned aerobic time.
+
+### Endurance intervals
+
+Across the cycle, rotate through the goals below, from maximal sprint speed to sustained aerobic efforts.
+Choose one primary interval goal per session.
+Protect opportunities for maximal speed, aerobic power, and threshold work.
+Use dedicated repeated sprints or anaerobic intervals when grip, skill, or transitions limit power in mixed-modal workouts.
+
+Allow about 25–45 minutes including a thorough warm-up.
+Choose one activity such as running, rowing, cycling, SkiErg, or skipping at a steady rhythm.
+Set the distance or duration, target output, number of repeats, and recovery.
+Use pace, power, or cadence to guide effort and heart rate as a secondary check.
+
+| Goal | Effort | Recovery | What to aim for |
+| --- | --- | --- | --- |
+| Maximal sprint speed | 3–10 s | Full | Reach top speed with sound mechanics. |
+| Repeat-sprint ability | 3–10 s | Incomplete | Keep each sprint fast despite limited rest. |
+| Anaerobic capacity | 15–30 s | Generous | Repeat all-out efforts at high power on a bike or erg. |
+| Aerobic power, short repeats | 30–90 s | Short | Hold a repeatable output across many short efforts. |
+| Aerobic power, VO₂max intervals | 2–5 min | Moderate | Sustain a hard, even output through the final rep. |
+| Threshold | 6–10 min | Short | Hold a challenging, sustainable pace. |
+
+Distinguish the intensity of an effort from the fatigue of the whole session.
+Consider mechanical, neuromuscular, and metabolic demands.
+A few maximal running sprints with full recovery can tax the legs even when breathing feels easy.
+Before fast running, warm up with progressively faster strides.
+Stop if speed or mechanics decline.
+
+Prioritize output quality over accumulated fatigue.
+If pace, power, or technique falls outside the target, cut reps, extend recovery when it fits the goal, or move the session.
+Include gymnastics or upper-body strength before intervals only if the athlete can still hit the target.
+Revisit selected [interval sessions](sources/endurance-intervals-and-sprints.md) to compare output at a similar effort.
 
 ## Functional movement patterns
 
@@ -186,32 +163,29 @@ Cover these patterns across the cycle.
 | Upper-body press | Horizontal and vertical pressing. |
 | Upper-body pull | Horizontal and vertical pulling, including rope climbs. |
 | Core | Moving and bracing the trunk, including rotation and resisting movement. |
-| Locomotion | Running, rowing, biking, skiing, and carries across endurance and mixed-modal sessions. |
+| Locomotion | Running, changes of direction, rowing, cycling, skiing, and carries. |
 | Jumps | Vertical and horizontal jumps, such as box jumps and broad jumps. |
 
 ## Cycle progression
 
-Plan progression before the cycle from the athlete's current performance and goals.
-Advance as planned when the athlete meets the intended effort and quality and recovers as expected.
-Repeat or reduce the dose as needed.
+Plan the progression around the athlete's current performance and goals.
+Advance when the athlete can meet the target effort and quality and recover as expected.
+Otherwise, repeat the workload or reduce it.
 
 ### Pairing strength and endurance
 
-Use the strength phase to guide endurance work for the week or two-week block.
-Consider lifting load, total work reps, gymnastics, and conditioning demands together.
+Review the [combined workload](sources/crossfit-and-concurrent-training-research.md) from lifting, gymnastics, and conditioning before increasing lifting volume or interval intensity.
 A high-volume squat session can leave more leg fatigue than a few heavy doubles.
-Review the [combined workload](sources/crossfit-and-concurrent-training-research.md) and the athlete's recovery before increasing either lifting volume or interval intensity.
+Use the strength phase as a starting point and adjust the emphasis each week or two-week block.
+Maintain other abilities with smaller doses of work.
 
 | Strength emphasis | Endurance emphasis |
 | --- | --- |
-| Volume phase with more lifting reps | Include harder aerobic intervals, anaerobic work, and sprints across the phase when recovery permits. Keep base work aerobic, including any fartlek. |
-| Intensity phase with heavier loads and fewer reps | Favor steady Zone 2 base work and controlled aerobic intervals. Retain occasional low-volume maximal sprints with full recovery when the athlete can maintain speed and technique. |
-
-Shift the emphasis gradually across the cycle or adjust it weekly or every two weeks as priorities and recovery change.
-Maintain other abilities with smaller doses of work.
+| More lifting reps | Include harder aerobic intervals, anaerobic work, and sprints across the phase when recovery permits. Keep base sessions easy, even during pace changes. |
+| Heavier loads and fewer reps | Favor steady Zone 2 base work and controlled aerobic intervals. Retain occasional low-volume maximal sprints with full recovery when speed and technique hold. |
 
 ### Lighter weeks
 
-Plan lighter weeks ahead or add one when training quality or recovery drops.
-Keep the scheduled session types and lifting exposures, with the same allowance for occasional substitutions.
-Reduce load, volume, or conditioning effort to lower training stress.
+Plan lighter weeks in advance or add one when quality or recovery drops.
+Keep the scheduled session types and lifting exposures, allowing the usual substitutions.
+Reduce load, volume, or conditioning effort, including on heavy days.
