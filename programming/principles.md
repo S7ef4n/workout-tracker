@@ -91,12 +91,22 @@ Set reps and rest to suit the lift and phase. [Trainingsplanung 1.0](sources/tra
 After a full snatch or clean, supporting work can emphasize squats, upper-body strength, or core, depending on the week's priorities.
 Set accessory volume according to its purpose.
 
+When explosive power is a priority, occasionally pair a planned heavy set with a few related explosive reps after full recovery.
+For example, follow a crisp squat double with two or three countermovement jumps after several minutes of rest.
+Use the pairing in place of accessory work and drop it if speed or movement quality falls.
+See [post-activation performance enhancement (PAPE)](sources/post-activation-performance-enhancement.md) for the rationale and examples.
+
 ### Heavy day at a high heart rate
 
-Perform the assigned lift or its occasional substitute within the conditioning.
-Choose a barbell load that meaningfully limits pace or set size alongside the metabolic demand.
-Use continuous mixed-modal work or intervals.
-One interval format starts with the heavy lift, follows with a more metabolically demanding movement, then gives the athlete time to recover before the next bout.
+Choose one of two formats for the assigned lift or its substitute.
+
+- **Heavy mixed-modal work.** Use continuous work or intervals with a barbell load that meaningfully limits pace or set size alongside the metabolic demand.
+  For example, start each bout with heavy power cleans, follow with a hard bike effort and rest for the remainder.
+- **Heavy lifting followed by intense intervals.** Complete a short heavy block while fresh, recover, then perform 3 × 20 s all-out on the bike with 2 min very easy pedaling between efforts.
+  Use this format when the athlete needs focused lifting practice and a brief anaerobic stimulus.
+
+Count Friday's hard efforts toward the week's interval work and adjust Saturday accordingly.
+See [Friday conditioning options](sources/post-activation-performance-enhancement.md#friday-conditioning-options) for timing and how these sessions differ from power pairings.
 
 If the heavy conditioning session includes the supporting squat, favor programming it within the conditioning.
 A separate squat block in the same session can also work.
