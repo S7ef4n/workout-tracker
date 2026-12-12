@@ -56,6 +56,8 @@ A CrossFit session can also give a priority lift or endurance modality extra pra
 ## Lifting targets
 
 Apply these targets each week in the five-day program and across each two-week block in the three-day program.
+Apply cycle loading percentages to the primary strength lifts.
+Choose Olympic lifting loads according to the athlete's technical quality and individual ability.
 Schedule a heavy snatch on one heavy day and a heavy clean & jerk on the other.
 Rotate each lift between the dedicated strength day and the heavy day at a high heart rate across the cycle.
 
@@ -126,6 +128,18 @@ Base the session on repeated efforts in one cyclical modality.
 Options include running, rowing, biking, SkiErg, and skipping when the athlete can sustain a steady rhythm.
 Set the work distance or duration, target effort, and recovery.
 Guide output with pace, power, or cadence, using heart rate as a secondary check.
+
+Allow about 25–45 minutes for an interval session, including a thorough warm-up.
+Use the weekly interval examples as starting points and swap formats when the surrounding CrossFit workouts call for a different dose or stimulus.
+
+| Stimulus | Effort duration | Recovery between efforts | Primary adaptation |
+| --- | --- | --- | --- |
+| Maximal sprint speed | 3–10 s | Full | Speed and neuromuscular power |
+| Repeat-sprint ability | 3–10 s | Incomplete | Repeated explosive performance |
+| Sprint interval training | 15–30 s | Generous | Anaerobic and aerobic capacity |
+| Short aerobic intervals | 30–90 s | Short | Aerobic power |
+| VO₂max intervals | 2–5 min | Moderate | Maximal aerobic capacity |
+| Threshold intervals | 6–10 min | Short | Sustainable high output |
 
 Choose one goal for the interval day after reviewing the week's mixed-modal work.
 Protect opportunities for maximal sprint speed, aerobic power, and sustained threshold work.
