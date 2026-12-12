@@ -15,35 +15,26 @@ Keep every session under 60 minutes including warm-up, setup, transitions, rest,
 Allow extra time for the dedicated strength day or a longer aerobic session when needed.
 When time is tight, replace a lower-priority exercise or drop accessories before cutting the warm-up or recovery between efforts.
 
+Move workouts and shift their emphasis to suit the week's priorities, the athlete's recovery, and the demands of nearby sessions.
+Distribute compatible work across sessions while preserving the planned lifting exposures, endurance work, and weekly gymnastics practice.
+Schedule maximal sprints and technically demanding lifts when the athlete is fresh enough to perform them well.
 Where possible, separate demanding lower-body sessions with easy aerobic work, low-fatigue skill practice, or rest.
 
 ### Five days per week
 
 Train three days, rest one day, train two days, then rest one day.
-Use this default order for a Monday start.
+Cover dedicated strength, aerobic base training, CrossFit and skill practice, heavy conditioning, and endurance intervals each week.
+No session has a fixed weekday.
+Swap the heavy conditioning and CrossFit sessions as needed, or spread skill practice across both.
 
-| Day | Session |
-| --- | --- |
-| Monday | Dedicated strength |
-| Tuesday | Aerobic base training |
-| Wednesday | CrossFit and skill practice |
-| Thursday | Rest |
-| Friday | Heavy day at a high heart rate |
-| Saturday | Endurance intervals |
-| Sunday | Rest |
-
-Both heavy days follow rest.
-The CrossFit session follows easy aerobic work and precedes a rest day, giving a hard mixed-modal workout space around it.
-
-Saturday's intervals still follow heavy conditioning.
-Choose their modality, effort, and volume with Friday's lower-body work in mind, and reduce the dose if fatigue prevents repeatable target output.
-If Friday includes heavy cleans and box jumps, consider moving running sprints to Wednesday after Tuesday's easy session and using Saturday for low-fatigue skill practice.
-Adjust the order when the week's priorities change, keeping the three-day and two-day training blocks.
+For example, if heavy cleans and box jumps would compromise the next day's sprints, schedule the sprints after an easy aerobic day.
+Use the day after heavy conditioning for low-fatigue skill practice.
 
 ### Three days per week
 
 Plan two-week blocks of six workouts, spacing the three sessions each week where possible.
 Each block uses all five session types, with a second CrossFit and skill session.
+The table shows one possible order.
 
 | Week | Session 1 | Session 2 | Session 3 |
 | --- | --- | --- | --- |
@@ -107,8 +98,8 @@ Choose one of two formats for the assigned lift or its substitute.
 - **Heavy lifting followed by intense intervals.** Complete a short heavy block while fresh, recover, then perform 3 × 20 s all-out on the bike with 2 min very easy pedaling between efforts.
   Use this format when the athlete needs focused lifting practice and a brief anaerobic stimulus.
 
-Count Friday's hard efforts toward the week's interval work and adjust Saturday accordingly.
-See [Friday conditioning options](sources/post-activation-performance-enhancement.md#friday-conditioning-options) for timing and how these sessions differ from power pairings.
+Count hard efforts in this session toward the week's interval work and adjust nearby sessions accordingly.
+See [heavy conditioning examples](sources/post-activation-performance-enhancement.md#friday-conditioning-options) for timing and how these sessions differ from power pairings.
 
 If the heavy conditioning session includes the supporting squat, favor programming it within the conditioning.
 A separate squat block in the same session can also work.
@@ -124,10 +115,25 @@ Brief gymnastics practice or submaximal upper-body work can fit between aerobic 
 
 ### Endurance intervals
 
+Develop endurance across the full spectrum from maximal sprint speed to sustained aerobic efforts.
+Maintain regular easy aerobic work.
+Across the cycle, rotate the emphasis among sprint speed, repeat-sprint ability, anaerobic capacity, aerobic power, and threshold work.
+Revisit selected sessions to compare output at a similar effort.
+
+Choose one primary interval stimulus per session after reviewing the week's mixed-modal work.
+Protect opportunities for maximal sprint speed, aerobic power, and sustained threshold work.
+Use occasional dedicated repeated sprints or anaerobic intervals when grip, skill, or transitions limit power in the other sessions.
+
 Base the session on repeated efforts in one cyclical modality.
 Options include running, rowing, biking, SkiErg, and skipping when the athlete can sustain a steady rhythm.
-Set the work distance or duration, target effort, and recovery.
+Set the work distance or duration, target output, number of repetitions, and recovery.
 Guide output with pace, power, or cadence, using heart rate as a secondary check.
+
+Distinguish the intensity of each effort from the fatigue of the whole session.
+Consider mechanical, neuromuscular, and metabolic demands when choosing the format and placing it in the week.
+A few maximal running sprints with full recovery can place high demands on the legs while causing little breathlessness.
+Prioritize output quality over accumulated fatigue.
+If pace, power, or technique falls outside the session's target, cut repetitions, extend recovery when it fits the goal, or move the session.
 
 Allow about 25–45 minutes for an interval session, including a thorough warm-up.
 Use the weekly interval examples as starting points and swap formats when the surrounding CrossFit workouts call for a different dose or stimulus.
@@ -140,10 +146,6 @@ Use the weekly interval examples as starting points and swap formats when the su
 | Short aerobic intervals | 30–90 s | Short | Aerobic power |
 | VO₂max intervals | 2–5 min | Moderate | Maximal aerobic capacity |
 | Threshold intervals | 6–10 min | Short | Sustainable high output |
-
-Choose one goal for the interval day after reviewing the week's mixed-modal work.
-Protect opportunities for maximal sprint speed, aerobic power, and sustained threshold work.
-Use occasional dedicated repeated sprints or anaerobic intervals when grip, skill, or transitions limit power in the other sessions.
 
 | Goal | How to run the session |
 | --- | --- |
@@ -195,18 +197,18 @@ Repeat or reduce the dose as needed.
 
 ### Pairing strength and endurance
 
-Consider lifting load, total work reps, and conditioning demands separately when choosing the week's endurance work.
+Use the strength phase to guide endurance work for the week or two-week block.
+Consider lifting load, total work reps, gymnastics, and conditioning demands together.
 A high-volume squat session can leave more leg fatigue than a few heavy doubles.
-Review the [combined workload](sources/crossfit-and-concurrent-training-research.md) across the week before increasing either lifting volume or interval intensity.
+Review the [combined workload](sources/crossfit-and-concurrent-training-research.md) and the athlete's recovery before increasing either lifting volume or interval intensity.
 
 | Strength emphasis | Endurance emphasis |
 | --- | --- |
-| Volume phase with more lifting reps | Allow harder intervals, such as fast 400 m repeats or sprint work, when recovery supports them. Keep base work aerobic, including any fartlek. |
-| Intensity phase with heavier loads and fewer reps | Favor steady Zone 2 on the base day and longer, controlled efforts on the interval day. |
+| Volume phase with more lifting reps | Include harder aerobic intervals, anaerobic work, and sprints across the phase when recovery permits. Keep base work aerobic, including any fartlek. |
+| Intensity phase with heavier loads and fewer reps | Favor steady Zone 2 base work and controlled aerobic intervals. Retain occasional low-volume maximal sprints with full recovery when the athlete can maintain speed and technique. |
 
-A heavier lifting week can still include a few short sprints with full recovery if speed is a priority and the athlete can hit the intended output.
-For more advanced athletes, shift gradually from higher lifting volume and harder endurance work toward heavier lifting and more aerobic work.
-The pairing can also change weekly or every two weeks, especially for less advanced athletes.
+Shift the emphasis gradually across the cycle or adjust it weekly or every two weeks as priorities and recovery change.
+Maintain other abilities with smaller doses of work.
 
 ### Lighter weeks
 
